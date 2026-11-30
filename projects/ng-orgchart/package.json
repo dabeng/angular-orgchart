@@ -1,9 +1,6 @@
 {
-  "name": "@dabeng/ng-orgchart",
-  "description": "organization chart component based angular",
-  "version": "1.0.1",
-  "peerDependencies": {
-    "@angular/common": "^8.0.3",
-    "@angular/core": "^8.0.3"
-  }
+  "name": "@dabeng/ng-orgchart", "version": "2.0.0", "type": "module", "license": "MIT",
+  "description": "Standalone Angular organization and family charts",
+  "exports": { ".": "./src/public-api.ts" },
+  "peerDependencies": { "@angular/core": "^22.3.0", "@angular/common": "^22.3.0" }, "dependencies": { "tslib": "^2.8.1" }, "sideEffects": false
 }

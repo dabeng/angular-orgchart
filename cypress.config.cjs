@@ -1,0 +1,8 @@
+const { defineConfig } = require('cypress');
+const { readdirSync } = require('node:fs');
+
+module.exports = defineConfig({
+  numTestsKeptInMemory: 0,
+  expose: { chartDemoPages: readdirSync('demo').filter(name => name.endsWith('.html') && name !== 'index.html').sort() },
+  e2e: { baseUrl: 'http://localhost:4200', specPattern: 'test/cypress/e2e/*.cy.js', supportFile: 'test/cypress/support/e2e.js' }
+});

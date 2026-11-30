@@ -1,24 +1,34 @@
-# NgOrgchart
+# Angular OrgChart
 
-This library was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.0.3.
+Standalone organization and family charts for Angular 22.3+. The chart owns its interaction and layout code; no `orgchart`, jQuery, React, or Zone.js dependency is required.
 
-## Code scaffolding
+```ts
+import { Component, viewChild } from '@angular/core';
+import { OrgChartComponent, type ChartOptions } from '@dabeng/ng-orgchart';
 
-Run `ng generate component component-name --project ng-orgchart` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module --project ng-orgchart`.
-> Note: Don't forget to add `--project ng-orgchart` or else it will be added to the default project in your `angular.json` file. 
+@Component({
+  selector: 'team-chart', imports: [OrgChartComponent],
+  template: `<ng-orgchart [data]="team" [options]="options" />`
+})
+export class TeamChart {
+  readonly chart = viewChild.required(OrgChartComponent);
+  readonly options: ChartOptions = { nodeContent: 'role', zoom: true, minimap: true };
+  readonly team = { id: 'ops', name: 'Operations', children: [{ id: 'lead', name: 'Alex', role: 'Lead' }] };
+  snapshot() { return this.chart().api()?.getHierarchy(true); }
+}
+```
 
-## Build
+`[data]` accepts nested records, unordered flat `parent_id` rows, grouped family arrays, or a native `HTMLUListElement`. `[data]` takes precedence over `options.data`. Pass a new input reference to change data or options. Options are partial patches, like `setOptions`; use explicit values to disable a setting. Navigation-only updates retain edits, focus and node elements. Layout updates may replace nodes; reacquire them after calling a method that rebuilds a branch. Input records are not mutated.
 
-Run `ng build ng-orgchart` to build the project. The build artifacts will be stored in the `dist/` directory.
+Use `(ready)` to receive the `ChartApi`, or read `api()` from a component reference after view initialization. `(nodeClick)` emits the clicked record. Original bubbling DOM events, including `nodedrop.orgchart` and `export-error.orgchart`, remain available on the host. Angular destroys the chart with its owning view. Server rendering emits an empty host; the interactive chart initializes in the browser.
 
-## Publishing
+For live Angular bindings, pass a template reference instead of an HTML string:
 
-After building your library with `ng build ng-orgchart`, go to the dist folder `cd dist/ng-orgchart` and run `npm publish`.
+```html
+<ng-template #person let-node><strong>{{ node.name }}</strong></ng-template>
+<ng-orgchart [data]="team" [nodeTemplate]="person" />
+```
 
-## Running unit tests
+`ChartOptions` and `ChartApi` are the typed option and method references. The default renderer escapes labels. The compatibility callback `options.nodeTemplate` accepts **trusted HTML only**; prefer Angular templates for application data. PNG export requires `window.html2canvas`; PDF additionally requires `window.jspdf.jsPDF` or `window.jsPDF`. Load the corresponding `html2canvas` and `jspdf` browser bundles only on pages that need export.
 
-Run `ng test ng-orgchart` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+Use `.orgchart` CSS variables to customize the Angular-red default: `--oc-line-color`, `--oc-hover-color`, `--oc-control-color`, `--oc-control-hover-color`, `--oc-node-width`, `--oc-row-height`, and `--oc-duration`. The default stylesheet is included by the component.
