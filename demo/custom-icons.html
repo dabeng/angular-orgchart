@@ -19,51 +19,51 @@
     .orgchart .node .edge::before {
       color: rgba(68, 157, 68, 0.75);
     }
-    
+
     .orgchart .edge:hover::before {
       color: #449d44;
     }
-    
+
     .orgchart .node .verticalEdge::before {
       left: calc(50% - 6px);
     }
-    
+
     .orgchart .node .horizontalEdge::before {
       top: calc(50% - 0.5px);
     }
-    
+
     .orgchart .node .topEdge.fa-angles-up::before {
       top: 2px;
     }
-    
+
     .orgchart .node .topEdge.fa-angles-down::before {
       bottom: 4px;
     }
-    
+
     .orgchart .node .bottomEdge.fa-angles-up::before {
       bottom: 4px;
     }
-    
+
     .orgchart .node .bottomEdge.fa-angles-down::before {
       bottom: 1px;
     }
-    
+
     .orgchart .node .leftEdge.fa-angles-right::before {
       left: -3px;
     }
-    
+
     .orgchart .node .leftEdge.fa-angles-left::before {
       left: 1px;
     }
-    
+
     .orgchart .node .rightEdge.fa-angles-left::before {
       right: -3px;
     }
-    
+
     .orgchart .node .rightEdge.fa-angles-right::before {
       right: 1px;
     }
-    
+
     .orgchart .node .toggleBtn::before {
       bottom: 7px;
       font-size: 16px;
@@ -82,7 +82,7 @@
     <p>This demo replaces the built-in expand, collapse, and edge icons with Font Awesome icons.</p>
   </section>
   <div id="chart-container"></div>
-  <script type="module" src="/main.js"></script>
+  <script type="module" src="../main.js"></script>
   <script type="text/javascript">
     document.addEventListener('angular-chart-ready', ({ detail: mountChart }) => {
 

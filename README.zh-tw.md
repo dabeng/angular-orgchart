@@ -162,6 +162,8 @@ Angular 的輸出見[元件繫結](#元件繫結)。原生事件會向上傳遞�
 
 ## 發佈
 
+**示範網站（GitHub Pages）：** 安裝相依套件（`npm ci`）後，以有權推送至 `origin` 的 Git 帳號執行 `npm run deploy:demo`。此指令只將 `dist/demo/browser` 的建置產物發佈到專用的 `gh-pages` 分支，取代原有的網站檔案。首次推送後，在儲存庫的 **Settings → Pages → Deploy from a branch** 選擇 **gh-pages / (root)** 並儲存。[網站首頁](https://dabeng.github.io/angular-orgchart/)直接列出所有範例。只建置而不推送可用 `npm run build:demo`；兩者都不會發佈 npm 套件。
+
 若 npm 尚無此套件，請先以擁有 `@dabeng` 權限的帳號，在儲存庫根目錄依序執行 `npm ci`、`npm test`、`npm run build:lib`、`npm publish ./dist/angular-orgchart --access public`，完成首次發佈。
 
 後續版本使用 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)。在 npm 套件設定中選 GitHub Actions，擁有者填 `dabeng`，儲存庫填 `angular-orgchart`，工作流程檔名填 `publish.yaml`，勾選允許 `npm publish`，環境名稱留空。GitHub 無需儲存 npm 權杖。

@@ -162,6 +162,8 @@ function addAnalyst(api: ChartApi) {
 
 ## 发布
 
+**演示站点（GitHub Pages）：** 安装依赖（`npm ci`）后，使用有权推送到 `origin` 的 Git 账号运行 `npm run deploy:demo`。它只将 `dist/demo/browser` 的构建产物发布到专用的 `gh-pages` 分支，替换旧站点文件。首次推送后，在仓库 **Settings → Pages → Deploy from a branch** 选择 **gh-pages / (root)** 并保存。[站点首页](https://dabeng.github.io/angular-orgchart/)直接列出所有示例。只构建、不推送可用 `npm run build:demo`；两者都不会发布 npm 包。
+
 若 npm 尚无此包，先用拥有 `@dabeng` 权限的账号，在仓库根目录依次运行 `npm ci`、`npm test`、`npm run build:lib`、`npm publish ./dist/angular-orgchart --access public`，完成首次发布。
 
 后续版本使用 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)。在 npm 包设置中选 GitHub Actions，所有者填 `dabeng`，仓库填 `angular-orgchart`，工作流文件名填 `publish.yaml`，勾选允许 `npm publish`，环境名留空。GitHub 无需保存 npm 令牌。

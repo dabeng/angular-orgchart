@@ -5,7 +5,7 @@ import { ChartOptions, OrgChartComponent } from '@dabeng/angular-orgchart';
 @Component({
   selector: 'app-root', imports: [OrgChartComponent], changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header><img src="/demo/img/logo.png" alt="" width="40" height="40"><h1>Angular OrgChart</h1><a href="/demo/index.html">All examples</a></header>
+    <header><img src="demo/img/logo.png" alt="" width="40" height="40"><h1>Angular OrgChart</h1><a href="demo/index.html">All examples</a></header>
     <main><fieldset><legend>Chart options</legend>
       <label>Direction <select #direction [value]="options().direction" (change)="setDirection(direction.value)">
         <option value="t2b">Top to bottom</option><option value="b2t">Bottom to top</option>

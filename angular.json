@@ -18,7 +18,10 @@
             { "glob": "html2canvas.min.js", "input": "node_modules/html2canvas/dist", "output": "demo/js" },
             { "glob": "jspdf.umd.min.js", "input": "node_modules/jspdf/dist", "output": "demo/js" }],
           "styles": ["projects/angular-orgchart-app/src/styles.css"], "outputHashing": "none"
-        }, "configurations": { "development": { "optimization": false, "sourceMap": true } } },
+        }, "configurations": {
+          "development": { "optimization": false, "sourceMap": true },
+          "pages": { "index": "demo/index.html", "baseHref": "./demo/", "deployUrl": "../" }
+        } },
         "serve": { "builder": "@angular/build:dev-server", "options": { "buildTarget": "angular-orgchart-app:build:development" } }
       }
     }

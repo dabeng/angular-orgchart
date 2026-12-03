@@ -45,14 +45,14 @@
     <p>This demo uses the family-tree datasource format to render spouses, descendants, and pedigree relationships.</p>
   </section>
   <div id="chart-container"></div>
-  <script type="module" src="/main.js"></script>
+  <script type="module" src="../main.js"></script>
   <script type="text/javascript">
     document.addEventListener('angular-chart-ready', ({ detail: mountChart }) => {
 
       const datasource = [
         [
           { 'id': '8', 'name': 'Lao Ye', 'title': 'Grandfather', 'gender': 'male' },
-          { 
+          {
             'id': '1', 'name': 'Lao Lao', 'title': 'Grandmother', 'gender': 'female', 'outsider': true,
             'children': [
               [
@@ -62,7 +62,7 @@
                 { 'id': '3', 'name': 'Su Miao', 'title': 'Mother', 'gender': 'female',
                   'children': [
                     [
-                    
+
                       { 'id': '12', 'name': 'Pang Pang', 'title': 'Wife', 'gender': 'female', 'outsider': true,
                         'children': [
                           [{ 'id': '7', 'name': 'Dan Dan', 'title': 'Daughter', 'gender': 'female' }],

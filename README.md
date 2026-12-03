@@ -165,6 +165,8 @@ The examples share the same standalone component and keep the original English c
 
 ## Publishing
 
+**Demo site (GitHub Pages):** After `npm ci`, run `npm run deploy:demo` from a checkout with push access to `origin`. It builds the app and publishes only `dist/demo/browser` to the dedicated `gh-pages` branch, replacing the site's previous files. On the first deployment, select **Settings → Pages → Deploy from a branch → gh-pages → / (root)** and save. The [site homepage](https://dabeng.github.io/angular-orgchart/) lists all examples. Run `npm run build:demo` to build without pushing. This does not publish an npm package.
+
 If `@dabeng/angular-orgchart` does not yet exist on npm, publish the first version once from the repository root with `npm ci`, `npm test`, `npm run build:lib`, then `npm publish ./dist/angular-orgchart --access public` using an account with access to `@dabeng`.
 
 Before the next release, configure a [trusted publisher](https://docs.npmjs.com/trusted-publishers/) in the npm package settings: select GitHub Actions, set owner `dabeng`, repository `angular-orgchart`, workflow filename `publish.yaml`, and allow `npm publish`. Leave the environment name blank. No npm token is needed in GitHub.
