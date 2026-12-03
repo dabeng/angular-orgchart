@@ -1,25 +1,25 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json", "version": 1, "cli": { "analytics": false },
   "projects": {
-    "ng-orgchart": {
-      "projectType": "library", "root": "projects/ng-orgchart", "sourceRoot": "projects/ng-orgchart/src",
+    "angular-orgchart": {
+      "projectType": "library", "root": "projects/angular-orgchart", "sourceRoot": "projects/angular-orgchart/src",
       "architect": {
-        "build": { "builder": "@angular/build:library", "options": { "outputPath": "dist/ng-orgchart", "assets": ["LICENSE", "README.md"], "tsConfig": "projects/ng-orgchart/tsconfig.lib.json" } },
-        "test": { "builder": "@angular/build:unit-test", "options": { "tsConfig": "projects/ng-orgchart/tsconfig.spec.json", "buildTarget": "ng-orgchart-app:build:development", "include": ["lib/*.spec.ts"] } }
+        "build": { "builder": "@angular/build:library", "options": { "outputPath": "dist/angular-orgchart", "assets": ["LICENSE", "README.md"], "tsConfig": "projects/angular-orgchart/tsconfig.lib.json" } },
+        "test": { "builder": "@angular/build:unit-test", "options": { "tsConfig": "projects/angular-orgchart/tsconfig.spec.json", "buildTarget": "angular-orgchart-app:build:development", "include": ["lib/*.spec.ts"] } }
       }
     },
-    "ng-orgchart-app": {
-      "projectType": "application", "root": "projects/ng-orgchart-app", "sourceRoot": "projects/ng-orgchart-app/src",
+    "angular-orgchart-app": {
+      "projectType": "application", "root": "projects/angular-orgchart-app", "sourceRoot": "projects/angular-orgchart-app/src",
       "architect": {
         "build": { "builder": "@angular/build:application", "options": {
-          "outputPath": "dist/demo", "browser": "projects/ng-orgchart-app/src/main.ts", "index": "projects/ng-orgchart-app/src/index.html",
-          "tsConfig": "projects/ng-orgchart-app/tsconfig.app.json", "assets": [{ "glob": "**/*", "input": "demo", "output": "demo" },
-            { "glob": "orgchart.css", "input": "projects/ng-orgchart/src/lib", "output": "demo/css" },
+          "outputPath": "dist/demo", "browser": "projects/angular-orgchart-app/src/main.ts", "index": "projects/angular-orgchart-app/src/index.html",
+          "tsConfig": "projects/angular-orgchart-app/tsconfig.app.json", "assets": [{ "glob": "**/*", "input": "demo", "output": "demo" },
+            { "glob": "orgchart.css", "input": "projects/angular-orgchart/src/lib", "output": "demo/css" },
             { "glob": "html2canvas.min.js", "input": "node_modules/html2canvas/dist", "output": "demo/js" },
             { "glob": "jspdf.umd.min.js", "input": "node_modules/jspdf/dist", "output": "demo/js" }],
-          "styles": ["projects/ng-orgchart-app/src/styles.css"], "outputHashing": "none"
+          "styles": ["projects/angular-orgchart-app/src/styles.css"], "outputHashing": "none"
         }, "configurations": { "development": { "optimization": false, "sourceMap": true } } },
-        "serve": { "builder": "@angular/build:dev-server", "options": { "buildTarget": "ng-orgchart-app:build:development" } }
+        "serve": { "builder": "@angular/build:dev-server", "options": { "buildTarget": "angular-orgchart-app:build:development" } }
       }
     }
   }

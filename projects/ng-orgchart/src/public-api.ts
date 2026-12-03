@@ -1,5 +1,5 @@
 /*
- * Public API Surface of ng-orgchart
+ * Public API Surface of angular-orgchart
  */
 
 export * from './lib/chart-api';

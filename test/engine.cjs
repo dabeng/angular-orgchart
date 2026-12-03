@@ -1,3 +1,3 @@
-const { default: Engine, getState, setState } = require('../projects/ng-orgchart/src/lib/engine.mjs');
+const { default: Engine, getState, setState } = require('../projects/angular-orgchart/src/lib/engine.mjs');
 Engine.__testing__ = { getState, setState };
 module.exports = Engine;

@@ -2,8 +2,8 @@
   "name": "angular-orgchart-workspace", "private": true, "version": "2.0.0",
   "engines": { "node": "^22.22.3 || ^24.15.0 || >=26" },
   "scripts": {
-    "start": "ng serve ng-orgchart-app", "build": "ng build ng-orgchart && ng build ng-orgchart-app", "build:lib": "ng build ng-orgchart",
-    "test": "npm run test:unit && npm run test:integration && ng test ng-orgchart --watch=false",
+    "start": "ng serve angular-orgchart-app", "build": "ng build angular-orgchart && ng build angular-orgchart-app", "build:lib": "ng build angular-orgchart",
+    "test": "npm run test:unit && npm run test:integration && ng test angular-orgchart --watch=false",
     "test:unit": "mocha test/unit/*.tests.cjs", "test:integration": "mocha test/integration/*.cjs",
     "e2e": "start-server-and-test start http://localhost:4200 \"cypress run\""
   },

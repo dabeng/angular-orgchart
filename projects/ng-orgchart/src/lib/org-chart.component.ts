@@ -9,7 +9,7 @@ export interface NodeContext { $implicit: ChartNode }
 const ChartEngine = Engine as unknown as new (host: HTMLElement, options: ChartOptions) => ChartApi;
 
 @Component({
-  selector: 'ng-orgchart', template: '', changeDetection: ChangeDetectionStrategy.OnPush,
+  selector: 'angular-orgchart', template: '', changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None, styleUrl: './orgchart.css', host: { ngSkipHydration: 'true' }
 })
 export class OrgChartComponent implements AfterViewInit {

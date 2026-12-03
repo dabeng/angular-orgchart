@@ -4,11 +4,11 @@ Standalone organization and family charts for Angular 22.3+. The chart owns its 
 
 ```ts
 import { Component, viewChild } from '@angular/core';
-import { OrgChartComponent, type ChartOptions } from '@dabeng/ng-orgchart';
+import { OrgChartComponent, type ChartOptions } from '@dabeng/angular-orgchart';
 
 @Component({
   selector: 'team-chart', imports: [OrgChartComponent],
-  template: `<ng-orgchart [data]="team" [options]="options" />`
+  template: `<angular-orgchart [data]="team" [options]="options" />`
 })
 export class TeamChart {
   readonly chart = viewChild.required(OrgChartComponent);
@@ -26,7 +26,7 @@ For live Angular bindings, pass a template reference instead of an HTML string:
 
 ```html
 <ng-template #person let-node><strong>{{ node.name }}</strong></ng-template>
-<ng-orgchart [data]="team" [nodeTemplate]="person" />
+<angular-orgchart [data]="team" [nodeTemplate]="person" />
 ```
 
 `ChartOptions` and `ChartApi` are the typed option and method references. The default renderer escapes labels. The compatibility callback `options.nodeTemplate` accepts **trusted HTML only**; prefer Angular templates for application data. PNG export requires `window.html2canvas`; PDF additionally requires `window.jspdf.jsPDF` or `window.jsPDF`. Load the corresponding `html2canvas` and `jspdf` browser bundles only on pages that need export.

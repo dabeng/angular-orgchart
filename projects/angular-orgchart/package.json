@@ -1,0 +1,7 @@
+{
+  "name": "@dabeng/angular-orgchart", "version": "2.0.0", "type": "module", "license": "MIT",
+  "description": "Standalone Angular organization and family charts",
+  "repository": { "type": "git", "url": "git+https://github.com/dabeng/angular-orgchart.git", "directory": "projects/angular-orgchart" },
+  "exports": { ".": "./src/public-api.ts" },
+  "peerDependencies": { "@angular/core": "^22.3.0", "@angular/common": "^22.3.0" }, "dependencies": { "tslib": "^2.8.1" }, "sideEffects": false
+}

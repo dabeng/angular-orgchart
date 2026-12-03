@@ -9,8 +9,8 @@
  * http://www.opensource.org/licenses/MIT
  */
 
-@layer ng-orgchart {
-ng-orgchart { display: block; position: relative; overflow: auto; }
+@layer angular-orgchart {
+angular-orgchart { display: block; position: relative; overflow: auto; }
 
  /* chart styles */
 .orgchart {

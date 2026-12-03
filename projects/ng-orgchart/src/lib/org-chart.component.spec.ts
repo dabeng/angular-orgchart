@@ -9,7 +9,7 @@ class TrackRemoval { constructor() { inject(DestroyRef).onDestroy(onRemoval); } 
 
 @Component({ imports: [OrgChartComponent, TrackRemoval], template: `
   <ng-template #label let-node><button trackRemoval (click)="select(node.name)">{{ node.name }}</button></ng-template>
-  <ng-orgchart [data]="data" [nodeTemplate]="label" (nodeClick)="clicked.set($event['name'])" />` })
+  <angular-orgchart [data]="data" [nodeTemplate]="label" (nodeClick)="clicked.set($event['name'])" />` })
 class TemplateHost {
   readonly chart = viewChild.required(OrgChartComponent);
   readonly data = { id: 'root', name: 'Root', children: [{ id: 'leaf', name: 'Leaf' }] };
