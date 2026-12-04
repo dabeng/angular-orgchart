@@ -150,18 +150,21 @@ For styling, set CSS variables on `.orgchart` in the application's global styles
 
 ## Development
 
-Browse the [demo index](demo/index.html), or jump to [on-demand loading](demo/ondemand-loading-data.html), [editing](demo/edit-chart.html), [drag and drop](demo/drag-drop.html) or the [minimap](demo/minimap.html). Run the dev server to try them; the HTML pages use the built Angular application.
+The demo toolbar uses the same Lucide icons as the Vue workbench, in Angular's theme color. Icon-only controls have tooltips and accessible names.
+
+Browse the [Angular workbench](https://dabeng.github.io/angular-orgchart/), or open [pan and zoom](https://dabeng.github.io/angular-orgchart/#/pan-zoom), [on-demand loading](https://dabeng.github.io/angular-orgchart/#/ondemand-loading-data) or [editing](https://dabeng.github.io/angular-orgchart/#/edit-chart). Each of the 46 native previews includes controls for experimenting with layout, editing and data inspection. **Standalone Angular usage** shows how to use that feature in your own component with `@dabeng/angular-orgchart`, without the site's controls. Copy the files to the paths shown under the tabs; expand **Use this example in your app** for any required providers, scripts or downloadable assets. Existing `demo/<name>.html` bookmarks still open the corresponding preview.
 
 Use Node 24.15+ (24.x) or a compatible version listed in the root package manifest. Run `npm ci`, then:
 
 | Command | Result |
 | --- | --- |
-| `npm start` | Interactive Angular example at `http://localhost:4200/`; the 46 original examples are under `/demo/`. |
+| `npm start` | Demo explorer at `http://localhost:4200/`; the standalone Angular example is at `/home.html`. |
 | `npm run build` | Publishable Angular Package Format library in `dist/angular-orgchart`, and production site in `dist/demo/browser`. |
 | `npm test` | Original unit and DOM integration suites, plus Angular TestBed/Vitest component contracts. |
+| `npm run test:examples` | Builds the public library, strictly template-checks all 46 standalone file sets in isolation and exercises representative interactions in Angular TestBed. |
 | `npm run e2e` | Starts a local server, runs the Cypress browser suites, and stops the server. |
 
-The examples share the same standalone component and keep the original English controls, data, page names and interactions. The regression matrix covers 390px and 1200px viewports, keyboard and pointer toggles, intermediate transition frames, drag/drop, minimap, family groups, editing and export. The map demo uses an external map provider; browser tests isolate it with a test double.
+The [copyable examples](demo/source) are real Angular files. The [live workbench](projects/angular-orgchart-app/src/workbench) reuses their data and chart options but is not published as raw source. After building the library and `npm run build:demo`, run `node test/standalone/check-sources.mjs --pages` to compile the **shipped** file sets and check their assets. The map example needs network access to OpenStreetMap. The old imperative pages and mount helper are **test fixtures only**: `npm run e2e` serves those to the original behavior matrix via the separate `compatibility` configuration. They are not shipped in the Pages site.
 
 ## Publishing
 

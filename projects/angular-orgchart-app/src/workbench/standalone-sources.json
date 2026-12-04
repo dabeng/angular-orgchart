@@ -1,0 +1,355 @@
+{
+  "local-datasource": {
+    "files": [
+      "local-datasource.component.ts",
+      "data/local-datasource.json"
+    ]
+  },
+  "flat-datasource": {
+    "files": [
+      "flat-datasource.component.ts",
+      "data/flat-datasource.json"
+    ]
+  },
+  "ul-datasource": {
+    "files": [
+      "ul-datasource.component.ts"
+    ]
+  },
+  "ajax-datasource": {
+    "files": [
+      "ajax-datasource.component.ts",
+      "data/company.json"
+    ],
+    "publicData": [
+      "data/company.json"
+    ]
+  },
+  "ondemand-loading-data": {
+    "files": [
+      "ondemand-loading-data.component.ts",
+      "data/ondemand-loading-data.json",
+      "data/ancestors-n1.json",
+      "data/descendants-n2.json",
+      "data/descendants-n3.json"
+    ],
+    "publicData": [
+      "data/ancestors-n1.json",
+      "data/descendants-n2.json",
+      "data/descendants-n3.json"
+    ]
+  },
+  "reload-data": {
+    "files": [
+      "reload-data.component.ts",
+      "data/reload-data.json",
+      "data/reload-team-2.json",
+      "data/reload-team-3.json"
+    ]
+  },
+  "bottom2top": {
+    "files": [
+      "bottom2top.component.ts",
+      "data/bottom2top.json"
+    ]
+  },
+  "left2right": {
+    "files": [
+      "left2right.component.ts",
+      "data/bottom2top.json"
+    ]
+  },
+  "right2left": {
+    "files": [
+      "right2left.component.ts",
+      "data/bottom2top.json"
+    ]
+  },
+  "vertical-level": {
+    "files": [
+      "vertical-level.component.ts",
+      "data/vertical-level.json"
+    ]
+  },
+  "data-prop-hybrid": {
+    "files": [
+      "data-prop-hybrid.component.ts",
+      "data/data-prop-hybrid.json"
+    ]
+  },
+  "data-prop-compact": {
+    "files": [
+      "data-prop-compact.component.ts",
+      "data/data-prop-compact.json"
+    ]
+  },
+  "level-offset": {
+    "files": [
+      "level-offset.component.ts",
+      "data/level-offset.json"
+    ]
+  },
+  "nodes-of-different-widths": {
+    "files": [
+      "nodes-of-different-widths.component.ts",
+      "data/nodes-of-different-widths.json"
+    ]
+  },
+  "responsive-design": {
+    "files": [
+      "responsive-design.component.ts",
+      "data/responsive-design.json"
+    ]
+  },
+  "10000-nodes": {
+    "files": [
+      "10000-nodes.component.ts"
+    ]
+  },
+  "pan-zoom": {
+    "files": [
+      "pan-zoom.component.ts",
+      "data/company.json"
+    ]
+  },
+  "minimap": {
+    "files": [
+      "minimap.component.ts",
+      "data/minimap.json"
+    ]
+  },
+  "toggle-sibs-resp": {
+    "files": [
+      "toggle-sibs-resp.component.ts",
+      "data/toggle-sibs-resp.json"
+    ]
+  },
+  "default-collapsed": {
+    "files": [
+      "default-collapsed.component.ts",
+      "data/default-collapsed.json"
+    ]
+  },
+  "expand-to-given-depth": {
+    "files": [
+      "expand-to-given-depth.component.ts",
+      "data/expand-to-given-depth.json"
+    ]
+  },
+  "center-on-selected-node": {
+    "files": [
+      "center-on-selected-node.component.ts",
+      "data/center-on-selected-node.json"
+    ]
+  },
+  "filter-node": {
+    "files": [
+      "filter-node.component.ts",
+      "data/filter-node.json"
+    ]
+  },
+  "report-path": {
+    "files": [
+      "report-path.component.ts",
+      "data/filter-node.json"
+    ]
+  },
+  "get-related-nodes": {
+    "files": [
+      "get-related-nodes.component.ts",
+      "data/get-related-nodes.json"
+    ]
+  },
+  "edit-chart": {
+    "files": [
+      "edit-chart.component.ts",
+      "edit-branch.html",
+      "data/edit-chart.json"
+    ]
+  },
+  "edit-hybrid-chart": {
+    "files": [
+      "edit-hybrid-chart.component.ts",
+      "edit-branch.html",
+      "data/drag-drop-hybrid-chart.json"
+    ]
+  },
+  "drag-drop": {
+    "files": [
+      "drag-drop.component.ts",
+      "data/drag-drop.json"
+    ]
+  },
+  "drag-drop-hybrid-chart": {
+    "files": [
+      "drag-drop-hybrid-chart.component.ts",
+      "data/drag-drop-hybrid-chart.json"
+    ]
+  },
+  "get-hierarchy": {
+    "files": [
+      "get-hierarchy.component.ts"
+    ]
+  },
+  "get-flat-datasource": {
+    "files": [
+      "get-flat-datasource.component.ts"
+    ]
+  },
+  "color-coded": {
+    "files": [
+      "color-coded.component.ts",
+      "data/color-coded.json"
+    ]
+  },
+  "option-createNode": {
+    "files": [
+      "option-createNode.component.ts",
+      "data/option-createNode.json"
+    ]
+  },
+  "custom-template": {
+    "files": [
+      "custom-template.component.ts",
+      "data/custom-template.json"
+    ]
+  },
+  "custom-icons": {
+    "files": [
+      "custom-icons.component.ts",
+      "data/custom-icons.json"
+    ],
+    "assets": [
+      "css/fontawesome.min.css",
+      "webfonts/fa-solid-900.woff2"
+    ]
+  },
+  "export-chart": {
+    "files": [
+      "export-chart.component.ts",
+      "data/company.json"
+    ],
+    "assets": [
+      "js/html2canvas.min.js"
+    ]
+  },
+  "export-chart-pdf": {
+    "files": [
+      "export-chart-pdf.component.ts",
+      "data/company.json"
+    ],
+    "assets": [
+      "js/html2canvas.min.js",
+      "js/jspdf.umd.min.js"
+    ]
+  },
+  "export-chart-with-pictures": {
+    "files": [
+      "export-chart-with-pictures.component.ts",
+      "data/option-createNode.json"
+    ],
+    "assets": [
+      "js/html2canvas.min.js",
+      "img/avatar/1.jpg",
+      "img/avatar/2.jpg",
+      "img/avatar/3.jpg",
+      "img/avatar/4.jpg",
+      "img/avatar/5.jpg",
+      "img/avatar/6.jpg",
+      "img/avatar/7.jpg",
+      "img/avatar/8.jpg",
+      "img/avatar/9.jpg",
+      "img/avatar/10.jpg",
+      "img/avatar/11.jpg",
+      "img/avatar/12.jpg",
+      "img/avatar/13.jpg"
+    ]
+  },
+  "family-tree": {
+    "files": [
+      "family-tree.component.ts",
+      "data/family-tree.json"
+    ],
+    "assets": [
+      "img/avatar/1.jpg",
+      "img/avatar/2.jpg",
+      "img/avatar/3.jpg",
+      "img/avatar/5.jpg",
+      "img/avatar/6.jpg",
+      "img/avatar/7.jpg",
+      "img/avatar/8.jpg",
+      "img/avatar/9.jpg",
+      "img/avatar/10.jpg",
+      "img/avatar/12.jpg"
+    ]
+  },
+  "family-tree-with-flat-datasource": {
+    "files": [
+      "family-tree-with-flat-datasource.component.ts",
+      "data/family-tree-with-flat-datasource.json"
+    ],
+    "assets": [
+      "img/avatar/1.jpg",
+      "img/avatar/2.jpg",
+      "img/avatar/3.jpg",
+      "img/avatar/5.jpg",
+      "img/avatar/6.jpg",
+      "img/avatar/7.jpg",
+      "img/avatar/8.jpg",
+      "img/avatar/9.jpg",
+      "img/avatar/10.jpg",
+      "img/avatar/12.jpg"
+    ]
+  },
+  "familytree-custom-properties": {
+    "files": [
+      "familytree-custom-properties.component.ts",
+      "data/familytree-custom-properties.json"
+    ]
+  },
+  "integrate-map": {
+    "files": [
+      "integrate-map.component.ts",
+      "data/integrate-map.json"
+    ]
+  },
+  "options-compact-drag": {
+    "files": [
+      "options-compact-drag.component.ts",
+      "data/options-compact-drag.json"
+    ]
+  },
+  "options-export-navigation": {
+    "files": [
+      "options-export-navigation.component.ts",
+      "data/options-export-navigation.json"
+    ],
+    "assets": [
+      "js/html2canvas.min.js",
+      "js/jspdf.umd.min.js"
+    ]
+  },
+  "options-horizontal-template": {
+    "files": [
+      "options-horizontal-template.component.ts",
+      "data/options-horizontal-template.json"
+    ],
+    "assets": [
+      "css/fontawesome.min.css",
+      "webfonts/fa-solid-900.woff2",
+      "img/avatar/1.jpg",
+      "img/avatar/2.jpg",
+      "img/avatar/3.jpg",
+      "img/avatar/4.jpg",
+      "img/avatar/5.jpg",
+      "img/avatar/6.jpg",
+      "img/avatar/7.jpg"
+    ]
+  },
+  "options-hybrid-navigation": {
+    "files": [
+      "options-hybrid-navigation.component.ts",
+      "data/options-hybrid-navigation.json"
+    ]
+  }
+}

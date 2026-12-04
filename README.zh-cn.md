@@ -154,9 +154,12 @@ function addAnalyst(api: ChartApi) {
 
 | 命令 | 结果 |
 | --- | --- |
-| `npm start` | 在 `http://localhost:4200/` 启动 Angular 应用；访问 `/demo/` 查看 46 个示例。示例依赖应用构建产物，不要直接双击 HTML。 |
+| `npm start` | 在 `http://localhost:4200/` 浏览 46 个原生 Angular 预览，可调整图表、编辑节点和检查数据。旧的 `/demo/*.html` 链接仍可使用。 |
+| `npm run test:examples` | 构建公共库，对每个独立示例的文件单独进行严格的 Angular 模板检查，再测试编辑、筛选、按需加载等交互。 |
 | `npm run build` | 库输出至 `dist/angular-orgchart`，示例站点输出至 `dist/demo/browser`。 |
 | `npm test`、`npm run e2e` | 前者运行单元、DOM 集成和 Angular 组件测试；后者启动本地服务并运行 Cypress 浏览器测试。 |
+
+**Standalone Angular usage** 展示如何用 `@dabeng/angular-orgchart` 在自己的应用中实现当前功能，而不是预览工作台的源码。按标签下方的路径复制[独立示例文件](demo/source)；展开 **Use this example in your app** 查看所需的配置、脚本或图片。
 
 [示例目录](demo/index.html) · [按需加载](demo/ondemand-loading-data.html) · [编辑](demo/edit-chart.html) · [拖放](demo/drag-drop.html) · [缩略图](demo/minimap.html)
 

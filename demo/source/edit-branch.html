@@ -1,0 +1,12 @@
+<p>Click a node to edit its branch.</p>
+<label>Name <input #name value="New colleague" required></label>
+@if (chart.api(); as api) {
+  @if (selected(); as node) {
+    <button (click)="add(api, node, 'child', name.value)">Add child</button>
+    <button [disabled]="!api.getParent(node)" (click)="add(api, node, 'sibling', name.value)">Add sibling</button>
+    <button [disabled]="api.getParent(node) !== null" (click)="add(api, node, 'parent', name.value)">Add parent</button>
+    <button (click)="api.removeNodes(node); selected.set(null)">Remove branch</button>
+  }
+  <button (click)="api.init({data: data}); selected.set(null)">Reset chart</button>
+}
+<angular-orgchart #chart [data]="data" [options]="options" (nodeClick)="select(chart.api(), $event)" />

@@ -1,0 +1,4 @@
+{
+  "extends": "../../projects/angular-orgchart-app/tsconfig.app.json",
+  "files": ["reference-entry.ts"]
+}

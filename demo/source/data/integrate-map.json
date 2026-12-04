@@ -1,0 +1,83 @@
+{
+  "name": "Lao Lao",
+  "title": "President Office",
+  "position": [
+    -87.629798,
+    41.878114
+  ],
+  "children": [
+    {
+      "name": "Bo Miao",
+      "title": "Administration  Dept.",
+      "position": [
+        -83.045754,
+        42.331427
+      ],
+      "id": "person-2"
+    },
+    {
+      "name": "Su Miao",
+      "title": "R & D Dept.",
+      "position": [
+        -81.694361,
+        41.49932
+      ],
+      "id": "person-3"
+    },
+    {
+      "name": "Yu Jie",
+      "title": "Product Dept.",
+      "position": [
+        -71.05888,
+        42.360082
+      ],
+      "id": "person-4"
+    },
+    {
+      "name": "Yu Li",
+      "title": "Legal Dept.",
+      "position": [
+        -74.005941,
+        40.712784
+      ],
+      "id": "person-5"
+    },
+    {
+      "name": "Hong Miao",
+      "title": "Finance Dept.",
+      "position": [
+        -80.843127,
+        35.227087
+      ],
+      "id": "person-6"
+    },
+    {
+      "name": "Yu Wei",
+      "title": "Security Dept.",
+      "position": [
+        -81.655651,
+        30.332184
+      ],
+      "id": "person-7"
+    },
+    {
+      "name": "Chun Miao",
+      "title": "HR Dept. ",
+      "position": [
+        -81.379236,
+        28.538335
+      ],
+      "id": "person-8"
+    },
+    {
+      "name": "Yu Tie",
+      "title": "Marketing Dept.",
+      "position": [
+        -80.19179,
+        25.76168
+      ],
+      "id": "person-9"
+    }
+  ],
+  "id": "person-1"
+}

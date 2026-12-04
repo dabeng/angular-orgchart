@@ -1,0 +1,272 @@
+{
+  "name": "Lao Lao",
+  "title": "general manager",
+  "children": [
+    {
+      "name": "Bo Miao",
+      "title": "department manager",
+      "children": [
+        {
+          "name": "Ling",
+          "title": "senior engineer",
+          "id": "person-3"
+        },
+        {
+          "name": "Qing",
+          "title": "product designer",
+          "id": "person-4"
+        },
+        {
+          "name": "Yao",
+          "title": "quality engineer",
+          "id": "person-5"
+        }
+      ],
+      "id": "person-2"
+    },
+    {
+      "name": "Su Miao",
+      "title": "department manager",
+      "children": [
+        {
+          "name": "Tie Hua",
+          "title": "senior engineer",
+          "children": [
+            {
+              "name": "Pang Pang",
+              "title": "engineer",
+              "children": [
+                {
+                  "name": "Ke Xin",
+                  "title": "staff engineer",
+                  "children": [
+                    {
+                      "name": "Iris Sun",
+                      "title": "technical lead",
+                      "children": [
+                        {
+                          "name": "Nina Wu",
+                          "title": "platform engineer",
+                          "children": [
+                            {
+                              "name": "Ethan Lin",
+                              "title": "principal engineer",
+                              "children": [
+                                {
+                                  "name": "Mila Tan",
+                                  "title": "engineering manager",
+                                  "children": [
+                                    {
+                                      "name": "Sophie He",
+                                      "title": "senior platform engineer",
+                                      "children": [
+                                        {
+                                          "name": "Leo Fang",
+                                          "title": "platform architect",
+                                          "children": [
+                                            {
+                                              "name": "Grace Qian",
+                                              "title": "director of engineering",
+                                              "children": [
+                                                {
+                                                  "name": "Victor Shen",
+                                                  "title": "vp of infrastructure",
+                                                  "children": [
+                                                    {
+                                                      "name": "Hazel Zhou",
+                                                      "title": "cto advisor",
+                                                      "children": [
+                                                        {
+                                                          "name": "Ryan Luo",
+                                                          "title": "chief architect",
+                                                          "children": [
+                                                            {
+                                                              "name": "Ava Meng",
+                                                              "title": "distinguished engineer",
+                                                              "children": [
+                                                                {
+                                                                  "name": "Noah Yao",
+                                                                  "title": "innovation fellow",
+                                                                  "children": [
+                                                                    {
+                                                                      "name": "Ella Jin",
+                                                                      "title": "research director",
+                                                                      "children": [
+                                                                        {
+                                                                          "name": "Caleb Xu",
+                                                                          "title": "systems strategist",
+                                                                          "children": [
+                                                                            {
+                                                                              "name": "Ruby Dai",
+                                                                              "title": "transformation lead",
+                                                                              "children": [
+                                                                                {
+                                                                                  "name": "Simon Pei",
+                                                                                  "title": "program executive",
+                                                                                  "children": [
+                                                                                    {
+                                                                                      "name": "Tina Mo",
+                                                                                      "title": "senior advisor",
+                                                                                      "id": "person-26"
+                                                                                    }
+                                                                                  ],
+                                                                                  "id": "person-25"
+                                                                                }
+                                                                              ],
+                                                                              "id": "person-24"
+                                                                            }
+                                                                          ],
+                                                                          "id": "person-23"
+                                                                        }
+                                                                      ],
+                                                                      "id": "person-22"
+                                                                    }
+                                                                  ],
+                                                                  "id": "person-21"
+                                                                }
+                                                              ],
+                                                              "id": "person-20"
+                                                            }
+                                                          ],
+                                                          "id": "person-19"
+                                                        }
+                                                      ],
+                                                      "id": "person-18"
+                                                    }
+                                                  ],
+                                                  "id": "person-17"
+                                                }
+                                              ],
+                                              "id": "person-16"
+                                            }
+                                          ],
+                                          "id": "person-15"
+                                        }
+                                      ],
+                                      "id": "person-14"
+                                    }
+                                  ],
+                                  "id": "person-13"
+                                }
+                              ],
+                              "id": "person-12"
+                            }
+                          ],
+                          "id": "person-11"
+                        },
+                        {
+                          "name": "Owen Gu",
+                          "title": "site reliability engineer",
+                          "id": "person-27"
+                        }
+                      ],
+                      "id": "person-10"
+                    }
+                  ],
+                  "id": "person-9"
+                }
+              ],
+              "id": "person-8"
+            },
+            {
+              "name": "Xiang Xiang",
+              "title": "UE engineer",
+              "id": "person-28"
+            },
+            {
+              "name": "Dan Dan",
+              "title": "QA engineer",
+              "id": "person-29"
+            }
+          ],
+          "id": "person-7"
+        },
+        {
+          "name": "Hei Hei",
+          "title": "senior engineer",
+          "children": [
+            {
+              "name": "Jia Jia",
+              "title": "engineer",
+              "id": "person-31"
+            },
+            {
+              "name": "Ming Ming",
+              "title": "DevOps engineer",
+              "id": "person-32"
+            }
+          ],
+          "id": "person-30"
+        }
+      ],
+      "id": "person-6"
+    },
+    {
+      "name": "Hong Miao",
+      "title": "department manager",
+      "children": [
+        {
+          "name": "Fei Fei",
+          "title": "product manager",
+          "id": "person-34"
+        },
+        {
+          "name": "A Hui",
+          "title": "data analyst",
+          "id": "person-35"
+        },
+        {
+          "name": "Xiao Yu",
+          "title": "support lead",
+          "id": "person-36"
+        }
+      ],
+      "id": "person-33"
+    },
+    {
+      "name": "Yu Wei",
+      "title": "department manager",
+      "children": [
+        {
+          "name": "Lin Lin",
+          "title": "solution architect",
+          "id": "person-38"
+        },
+        {
+          "name": "Qiao Qiao",
+          "title": "technical writer",
+          "id": "person-39"
+        },
+        {
+          "name": "Ran Ran",
+          "title": "operations specialist",
+          "id": "person-40"
+        }
+      ],
+      "id": "person-37"
+    },
+    {
+      "name": "Chun Miao",
+      "title": "department manager",
+      "children": [
+        {
+          "name": "An An",
+          "title": "research engineer",
+          "id": "person-42"
+        },
+        {
+          "name": "Le Le",
+          "title": "frontend engineer",
+          "id": "person-43"
+        },
+        {
+          "name": "Tao Tao",
+          "title": "backend engineer",
+          "id": "person-44"
+        }
+      ],
+      "id": "person-41"
+    }
+  ],
+  "id": "person-1"
+}

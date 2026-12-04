@@ -1,0 +1,87 @@
+{
+  "name": "Lao Lao",
+  "title": "general manager",
+  "children": [
+    {
+      "name": "Bo Miao",
+      "title": "department manager",
+      "className": "middle-level",
+      "children": [
+        {
+          "name": "Li Jing",
+          "title": "senior engineer",
+          "className": "product-dept",
+          "id": "person-3"
+        },
+        {
+          "name": "Li Xin",
+          "title": "senior engineer",
+          "className": "product-dept",
+          "children": [
+            {
+              "name": "To To",
+              "title": "engineer",
+              "className": "pipeline1",
+              "id": "person-5"
+            },
+            {
+              "name": "Fei Fei",
+              "title": "engineer",
+              "className": "pipeline1",
+              "id": "person-6"
+            },
+            {
+              "name": "Xuan Xuan",
+              "title": "engineer",
+              "className": "pipeline1",
+              "id": "person-7"
+            }
+          ],
+          "id": "person-4"
+        }
+      ],
+      "id": "person-2"
+    },
+    {
+      "name": "Su Miao",
+      "title": "department manager",
+      "className": "middle-level",
+      "children": [
+        {
+          "name": "Pang Pang",
+          "title": "senior engineer",
+          "className": "rd-dept",
+          "id": "person-9"
+        },
+        {
+          "name": "Hei Hei",
+          "title": "senior engineer",
+          "className": "rd-dept",
+          "children": [
+            {
+              "name": "Xiang Xiang",
+              "title": "UE engineer",
+              "className": "frontend1",
+              "id": "person-11"
+            },
+            {
+              "name": "Dan Dan",
+              "title": "engineer",
+              "className": "frontend1",
+              "id": "person-12"
+            },
+            {
+              "name": "Zai Zai",
+              "title": "engineer",
+              "className": "frontend1",
+              "id": "person-13"
+            }
+          ],
+          "id": "person-10"
+        }
+      ],
+      "id": "person-8"
+    }
+  ],
+  "id": "person-1"
+}

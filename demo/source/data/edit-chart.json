@@ -1,0 +1,18 @@
+{
+  "name": "Ball game",
+  "children": [
+    {
+      "name": "Football",
+      "id": "person-2"
+    },
+    {
+      "name": "Basketball",
+      "id": "person-3"
+    },
+    {
+      "name": "Volleyball",
+      "id": "person-4"
+    }
+  ],
+  "id": "person-1"
+}

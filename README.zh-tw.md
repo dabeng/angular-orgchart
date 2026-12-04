@@ -154,9 +154,12 @@ Angular 的輸出見[元件繫結](#元件繫結)。原生事件會向上傳遞�
 
 | 指令 | 結果 |
 | --- | --- |
-| `npm start` | 在 `http://localhost:4200/` 啟動 Angular 應用程式；開啟 `/demo/` 可瀏覽 46 個範例。範例需要應用程式的建置產物，不能只開啟 HTML 檔。 |
+| `npm start` | 在 `http://localhost:4200/` 瀏覽 46 個原生 Angular 預覽，可調整圖表、編輯節點和檢查資料。舊的 `/demo/*.html` 連結仍可使用。 |
+| `npm run test:examples` | 建置公開套件，對每個獨立範例的檔案分別執行嚴格的 Angular 範本檢查，再測試編輯、篩選、按需載入等互動。 |
 | `npm run build` | 程式庫輸出至 `dist/angular-orgchart`，範例網站輸出至 `dist/demo/browser`。 |
 | `npm test`、`npm run e2e` | 前者執行單元、DOM 整合與 Angular 元件測試；後者啟動本機伺服器並執行 Cypress 瀏覽器測試。 |
+
+**Standalone Angular usage** 示範如何以 `@dabeng/angular-orgchart` 在自己的應用程式中實作目前的功能，而非預覽工作台的原始碼。依分頁下方的路徑複製[獨立範例檔案](demo/source)；展開 **Use this example in your app** 即可查看所需的設定、指令碼或圖片。
 
 [範例目錄](demo/index.html) · [按需載入](demo/ondemand-loading-data.html) · [編輯](demo/edit-chart.html) · [拖放](demo/drag-drop.html) · [縮圖](demo/minimap.html)
 

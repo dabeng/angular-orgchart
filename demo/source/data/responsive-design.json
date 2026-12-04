@@ -1,0 +1,99 @@
+{
+  "name": "Lao Lao",
+  "title": "general manager",
+  "children": [
+    {
+      "name": "Bo Miao",
+      "title": "department manager",
+      "id": "person-2"
+    },
+    {
+      "name": "Su Miao",
+      "title": "department manager",
+      "children": [
+        {
+          "name": "Tie Hua",
+          "title": "senior engineer",
+          "id": "person-4"
+        },
+        {
+          "name": "Hei Hei",
+          "title": "senior engineer",
+          "children": [
+            {
+              "name": "Pang Pang",
+              "title": "engineer",
+              "id": "person-6"
+            },
+            {
+              "name": "Dan Dan",
+              "title": "UE engineer",
+              "children": [
+                {
+                  "name": "Er Dan",
+                  "title": "engineer",
+                  "id": "person-8"
+                },
+                {
+                  "name": "San Dan",
+                  "title": "engineer",
+                  "children": [
+                    {
+                      "name": "Si Dan",
+                      "title": "intern",
+                      "id": "person-10"
+                    },
+                    {
+                      "name": "Wu Dan",
+                      "title": "intern",
+                      "id": "person-11"
+                    }
+                  ],
+                  "id": "person-9"
+                }
+              ],
+              "id": "person-7"
+            }
+          ],
+          "id": "person-5"
+        }
+      ],
+      "id": "person-3"
+    },
+    {
+      "name": "Hong Miao",
+      "title": "department manager",
+      "id": "person-12"
+    },
+    {
+      "name": "Chun Miao",
+      "title": "department manager",
+      "children": [
+        {
+          "name": "Bing Qin",
+          "title": "senior engineer",
+          "id": "person-14"
+        },
+        {
+          "name": "Yue Yue",
+          "title": "senior engineer",
+          "children": [
+            {
+              "name": "Er Yue",
+              "title": "engineer",
+              "id": "person-16"
+            },
+            {
+              "name": "San Yue",
+              "title": "UE engineer",
+              "id": "person-17"
+            }
+          ],
+          "id": "person-15"
+        }
+      ],
+      "id": "person-13"
+    }
+  ],
+  "id": "person-1"
+}

@@ -14,15 +14,31 @@
         "build": { "builder": "@angular/build:application", "options": {
           "outputPath": "dist/demo", "browser": "projects/angular-orgchart-app/src/main.ts", "index": "projects/angular-orgchart-app/src/index.html",
           "tsConfig": "projects/angular-orgchart-app/tsconfig.app.json", "assets": [{ "glob": "**/*", "input": "demo", "output": "demo" },
+            { "glob": "home.html", "input": "projects/angular-orgchart-app/src", "output": "." },
             { "glob": "orgchart.css", "input": "projects/angular-orgchart/src/lib", "output": "demo/css" },
             { "glob": "html2canvas.min.js", "input": "node_modules/html2canvas/dist", "output": "demo/js" },
             { "glob": "jspdf.umd.min.js", "input": "node_modules/jspdf/dist", "output": "demo/js" }],
           "styles": ["projects/angular-orgchart-app/src/styles.css"], "outputHashing": "none"
         }, "configurations": {
           "development": { "optimization": false, "sourceMap": true },
-          "pages": { "index": "demo/index.html", "baseHref": "./demo/", "deployUrl": "../" }
+          "pages": { "baseHref": "./" },
+          "compatibility": {
+            "browser": "test/fixtures/reference-entry.ts", "tsConfig": "test/fixtures/tsconfig.json",
+            "assets": [
+              { "glob": "**/*", "input": "demo", "output": "demo", "ignore": ["*.html"] },
+              { "glob": "index.html", "input": "demo", "output": "demo" },
+              { "glob": "*.html", "input": "test/fixtures/reference-pages", "output": "demo" },
+              { "glob": "orgchart.css", "input": "projects/angular-orgchart/src/lib", "output": "demo/css" },
+              { "glob": "html2canvas.min.js", "input": "node_modules/html2canvas/dist", "output": "demo/js" },
+              { "glob": "jspdf.umd.min.js", "input": "node_modules/jspdf/dist", "output": "demo/js" }
+            ]
+          }
         } },
-        "serve": { "builder": "@angular/build:dev-server", "options": { "buildTarget": "angular-orgchart-app:build:development" } }
+        "serve": { "builder": "@angular/build:dev-server", "options": { "buildTarget": "angular-orgchart-app:build:development" }, "configurations": {
+          "compatibility": { "buildTarget": "angular-orgchart-app:build:compatibility" } } },
+        "test": { "builder": "@angular/build:unit-test", "options": {
+          "tsConfig": "projects/angular-orgchart-app/tsconfig.spec.json", "include": ["standalone.spec.ts"]
+        } }
       }
     }
   }

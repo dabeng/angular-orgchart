@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "outDir": "../../out-tsc/standalone-spec", "types": ["vitest/globals"] },
+  "files": ["src/standalone.spec.ts"]
+}

@@ -1,0 +1,93 @@
+<div class="workbench" [class.sidebar-collapsed]="collapsed()">
+  <header class="app-header">
+    <button class="desktop-menu icon-button" aria-controls="demo-sidebar" [title]="collapsed() ? 'Expand demos' : 'Collapse demos'" [attr.aria-label]="collapsed() ? 'Expand demos' : 'Collapse demos'" [attr.aria-expanded]="!collapsed()" (click)="collapsed.set(!collapsed())">
+      @if (collapsed()) { <svg lucidePanelLeftOpen size="20"></svg> } @else { <svg lucidePanelLeftClose size="20"></svg> }
+    </button>
+    <button class="mobile-menu icon-button" aria-label="Demos" title="Demos" aria-controls="demo-sidebar" [attr.aria-expanded]="mobileOpen()" (click)="mobileOpen.set(!mobileOpen())"><svg lucideMenu size="20"></svg></button>
+    <img width="30" height="30" src="demo/img/logo.png" alt=""><h1>Angular OrgChart</h1><span class="version">Angular 22</span>
+    <a class="repository" href="https://github.com/dabeng/angular-orgchart">GitHub</a>
+  </header>
+  <aside id="demo-sidebar" class="sidebar" [class.open]="mobileOpen()">
+    <div class="sidebar-heading"><strong>Demos</strong><span>{{ demos.length }}</span></div>
+    <label class="search-field"><svg lucideSearch size="16"></svg><input type="search" aria-label="Search demos" placeholder="Search demos" [value]="search()" (input)="search.set($event.target.value)"></label>
+    <nav aria-label="Demos">
+      @for (group of groups(); track group.category) {
+        <section><h2>{{ group.category }}</h2>
+          @for (demo of group.items; track demo.id) {
+            <a [attr.data-id]="demo.id" [href]="'#/' + demo.id" [class.active]="active() === demo"
+              [attr.aria-current]="active() === demo ? 'page' : null" (click)="mobileOpen.set(false)">{{ demo.name }}</a>
+          }
+        </section>
+      } @empty { <p>No matching demos.</p> }
+    </nav>
+  </aside>
+  <main class="main-panel">
+    <div class="view-heading">
+      <div><span class="category-label">{{ active().category }}</span><h2>{{ active().name }}</h2><p>{{ active().subtitle }}</p></div>
+      @if (current(); as ex) {
+        <div class="metrics"><b>{{ ex.rows().length | number }}</b> nodes
+          @if (ex.families()) { · <b>{{ ex.families() }}</b> families } · <b>{{ ex.elapsed() }}</b> ms
+        </div>
+      }
+    </div>
+    @if (current(); as ex) {
+      <div class="toolbar" role="group" aria-label="Chart toolbar">
+        <div class="direction-control" role="group" aria-label="Direction">
+          @for (dir of directions; track dir[0]) {
+            <button class="icon-button" [title]="dir[1]" [attr.aria-label]="dir[1]" [attr.aria-pressed]="(ex.options().direction ?? 't2b') === dir[0]"
+              (click)="ex.setOptions({direction: dir[0]})"><svg [lucideIcon]="dir[2]" size="17"></svg></button>
+          }
+        </div>
+        <select #layoutMenu aria-label="Layout" [value]="ex.options().compact ? 'compact' : (ex.options().verticalLevel ?? 999) < 999 ? 'vertical' : 'hierarchy'" (change)="layout(layoutMenu.value)">
+          <option value="hierarchy">Hierarchy</option><option value="vertical">Vertical</option><option value="compact">Compact</option>
+        </select>
+        <span class="toolbar-separator" aria-hidden="true"></span>
+        <button class="icon-button" title="Zoom out" aria-label="Zoom out" (click)="ex.zoom(.8)"><svg lucideZoomOut size="18"></svg></button>
+        <button class="icon-button" title="Zoom in" aria-label="Zoom in" (click)="ex.zoom(1.2)"><svg lucideZoomIn size="18"></svg></button>
+        <button class="icon-button" title="Reset view" aria-label="Reset view" (click)="ex.resetView()"><svg lucideFocus size="18"></svg></button>
+        <button class="icon-button" title="Expand all" aria-label="Expand all" (click)="ex.expandTo(999)"><svg lucideExpand size="18"></svg></button>
+        <button class="icon-button" title="Collapse all" aria-label="Collapse all" (click)="ex.expandTo(1)"><svg lucideMinus size="18"></svg></button><span class="spacer"></span>
+        <button class="icon-button" title="View source" aria-label="View source" (click)="source.scrollIntoView()"><svg lucideCode size="18"></svg></button>
+        <select #formatMenu aria-label="Export format" [value]="format()" (change)="format.set(formatMenu.value === 'pdf' ? 'pdf' : 'png')"><option value="png">PNG</option><option value="pdf">PDF</option></select>
+        <button class="export-button" [disabled]="!ex.rows().length" (click)="ex.export(format())"><svg lucideDownload size="16"></svg>Export</button>
+      </div>
+      <div class="settings-row">
+        @for (opt of toggles; track opt[0]) {
+          <label><input #check type="checkbox" [checked]="ex.options()[opt[0]]" (change)="toggle(opt[0], check.checked)">{{ opt[1] }}</label>
+        }
+        <label>Depth <input #depthInput type="number" aria-label="Expansion depth" min="1" max="999" [value]="depth()" (input)="depth.set(depthInput.valueAsNumber)"></label>
+        <button class="icon-button" title="Apply depth" aria-label="Apply depth" [disabled]="!(depth() >= 1 && depth() <= 999 && depth() % 1 === 0)" (click)="ex.expandTo(depth())"><svg lucideCheck size="15"></svg></button>
+        <label><svg lucideSearch size="14"></svg><input type="search" aria-label="Filter nodes" placeholder="Filter nodes" [value]="ex.filter()" (input)="ex.filterNodes($event.target.value)"></label>
+        <button class="icon-button" title="Reload data" aria-label="Reload data" (click)="reload()"><svg lucideRefreshCw size="16"></svg></button>
+      </div>
+      @if (ex.error()) { <p role="alert">{{ ex.error() }} <button (click)="ex.error.set('')">Dismiss</button></p> }
+    }
+    @for (instance of [serial()]; track instance) {
+      <section class="preview" aria-label="Live Angular demo"><ng-container *ngComponentOutlet="active().component" /></section>
+      @if (current(); as ex) {
+        @if (!active().id.startsWith('edit-')) { <demo-node-editor [example]="ex" /> }
+        <section class="inspector" aria-label="Data inspector">
+          <div class="inspector-tabs" role="tablist" aria-label="Data views">
+            @for (tab of tabs; track tab) {
+              <button role="tab" [attr.aria-selected]="ex.tab() === tab" (click)="ex.inspect(tab)">{{ tab }}</button>
+            }
+          </div>
+          <div role="tabpanel" [attr.aria-label]="ex.tab()">
+            @switch (ex.tab()) {
+              @case ('Datasource') {
+                <p>Each node needs a unique <code>{{ ex.options().nodeId ?? 'id' }}</code> for inspection and editing.</p>
+                <textarea #jsonInput spellcheck="false" aria-label="JSON datasource" [value]="ex.json()" (input)="ex.json.set(jsonInput.value)"></textarea>
+                <button (click)="ex.applyJson()">Apply JSON</button>
+              }
+              @case ('Hierarchy') { <pre tabindex="0">{{ ex.hierarchy() | json }}</pre> }
+              @case ('Flat records') { <pre tabindex="0">{{ ex.rows() | json }}</pre> }
+              @case ('Reporting path') { <pre tabindex="0">{{ ex.path() | json }}</pre> }
+              @case ('Relation state') { <pre tabindex="0">{{ ex.relations() | json }}</pre> }
+            }
+          </div>
+        </section>
+      }
+    }
+    <div #source class="source-anchor">@for (demo of [active()]; track demo.id) { <demo-source [source]="demo.source" /> }</div>
+  </main>
+</div>

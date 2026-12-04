@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
     "strict": true, "target": "ES2022", "module": "preserve", "moduleResolution": "bundler", "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "experimentalDecorators": true, "importHelpers": true, "skipLibCheck": true, "allowJs": true,
-    "paths": { "@dabeng/angular-orgchart": ["./projects/angular-orgchart/src/public-api.ts"] }
+    "experimentalDecorators": true, "importHelpers": true, "skipLibCheck": true, "allowJs": true, "resolveJsonModule": true,
+    "paths": { "@dabeng/angular-orgchart": ["./projects/angular-orgchart/src/public-api.ts"], "@demo-source/*": ["./demo/source/*"] }
   },
   "angularCompilerOptions": { "strictInjectionParameters": true, "strictTemplates": true }
 }
