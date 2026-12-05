@@ -8,8 +8,7 @@
     <a class="repository" href="https://github.com/dabeng/angular-orgchart">GitHub</a>
   </header>
   <aside id="demo-sidebar" class="sidebar" [class.open]="mobileOpen()">
-    <div class="sidebar-heading"><strong>Demos</strong><span>{{ demos.length }}</span></div>
-    <label class="search-field"><svg lucideSearch size="16"></svg><input type="search" aria-label="Search demos" placeholder="Search demos" [value]="search()" (input)="search.set($event.target.value)"></label>
+    <label class="search-field"><svg lucideSearch size="16" aria-hidden="true"></svg><input type="search" aria-label="Search demos" [placeholder]="'Search within ' + demos.length + ' demos'" [value]="search()" (input)="search.set($event.target.value)"></label>
     <nav aria-label="Demos">
       @for (group of groups(); track group.category) {
         <section><h2>{{ group.category }}</h2>

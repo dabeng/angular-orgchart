@@ -158,7 +158,7 @@ Use Node 24.15+ (24.x) or a compatible version listed in the root package manife
 
 | Command | Result |
 | --- | --- |
-| `npm start` | Demo explorer at `http://localhost:4200/`; the standalone Angular example is at `/home.html`. |
+| `npm start` | Demo explorer at `http://localhost:4200/`, with a 64-pixel header logo (30 pixels on narrow screens) and the example count in the sidebar search placeholder. The standalone Angular example is at `/home.html`. |
 | `npm run build` | Publishable Angular Package Format library in `dist/angular-orgchart`, and production site in `dist/demo/browser`. |
 | `npm test` | Original unit and DOM integration suites, plus Angular TestBed/Vitest component contracts. |
 | `npm run test:examples` | Builds the public library, strictly template-checks all 46 standalone file sets in isolation and exercises representative interactions in Angular TestBed. |
