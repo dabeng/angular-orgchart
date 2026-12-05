@@ -1,3 +1,5 @@
+![Angular OrgChart](./cover.jpg)
+
 # Angular OrgChart
 
 [English](README.md) | [简体中文](README.zh-cn.md) | [繁體中文](README.zh-tw.md)
