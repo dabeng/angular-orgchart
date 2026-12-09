@@ -47,23 +47,6 @@ npm start
 
 The legacy imperative pages in [test fixtures](./test/fixtures) are used by the separate Cypress compatibility server; Pages ships the Angular workbench and [standalone sources](./demo/source). To template-check the shipped sources and assets, build the library and demo site, then run `node test/standalone/check-sources.mjs --pages`.
 
-### Publishing
-
-**Demo site (GitHub Pages):** After `npm ci`, run `npm run deploy:demo` from a checkout with push access to `origin`. It builds the app and publishes only `dist/demo/browser` to the dedicated `gh-pages` branch, replacing the site's previous files. On the first deployment, select **Settings → Pages → Deploy from a branch → gh-pages → / (root)** and save. The [site homepage](https://dabeng.github.io/angular-orgchart/) lists all examples. Run `npm run build:demo` to build without pushing. This does not publish an npm package.
-
-If `@dabeng/angular-orgchart` does not yet exist on npm, publish the first version once from the repository root with `npm ci`, `npm test`, `npm run build:lib`, then `npm publish ./dist/angular-orgchart --access public` using an account with access to `@dabeng`.
-
-Before the next release, configure a [trusted publisher](https://docs.npmjs.com/trusted-publishers/) in the npm package settings: select GitHub Actions, set owner `dabeng`, repository `angular-orgchart`, workflow filename `publish.yaml`, and allow `npm publish`. Leave the environment name blank. No npm token is needed in GitHub.
-
-For each subsequent release, update [the library manifest](projects/angular-orgchart/package.json), the workspace manifest and its lockfile to the same version. Commit the changes, then tag that commit with the matching `v`-prefixed version and push the tag. For example, for version `8.0.1`:
-
-```sh
-git tag v8.0.1
-git push origin v8.0.1
-```
-
-The [publish workflow](.github/workflows/publish.yaml) checks the tag, runs the tests, builds the library and publishes `dist/angular-orgchart` with provenance. No GitHub Release is required.
-
 ## [Demos](https://dabeng.github.io/angular-orgchart/)
 
 Choose an example in the left sidebar. The right side shows the live Angular preview and copyable **Standalone Angular usage**. Expand **Use this example in your app** for required scripts, providers and assets. Links below open the selected Angular example directly.

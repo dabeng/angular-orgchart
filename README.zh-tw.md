@@ -46,23 +46,6 @@ npm start
 
 [測試資料](./test/fixtures)中的舊命令式頁面只供 Cypress 相容性伺服器使用；Pages 發佈的是 Angular 範例網站與[獨立範例原始碼](./demo/source)。若要檢查發佈產物中的範本與資源，請先建置程式庫及範例網站，再執行 `node test/standalone/check-sources.mjs --pages`。
 
-### 發佈
-
-**示範網站（GitHub Pages）：** 安裝相依套件（`npm ci`）後，以有權推送至 `origin` 的 Git 帳號執行 `npm run deploy:demo`。此指令只將 `dist/demo/browser` 的建置產物發佈到專用的 `gh-pages` 分支，取代原有的網站檔案。首次推送後，在儲存庫的 **Settings → Pages → Deploy from a branch** 選擇 **gh-pages / (root)** 並儲存。[網站首頁](https://dabeng.github.io/angular-orgchart/)直接列出所有範例。只建置而不推送可用 `npm run build:demo`；兩者都不會發佈 npm 套件。
-
-若 npm 尚無此套件，請先以擁有 `@dabeng` 權限的帳號，在儲存庫根目錄依序執行 `npm ci`、`npm test`、`npm run build:lib`、`npm publish ./dist/angular-orgchart --access public`，完成首次發佈。
-
-後續版本使用 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)。在 npm 套件設定中選 GitHub Actions，擁有者填 `dabeng`，儲存庫填 `angular-orgchart`，工作流程檔名填 `publish.yaml`，勾選允許 `npm publish`，環境名稱留空。GitHub 無需儲存 npm 權杖。
-
-同步更新[程式庫的發佈資訊檔](projects/angular-orgchart/package.json)、工作區資訊檔及鎖定檔並提交，再於該次提交建立相符的 `v` 標籤。例如版本 `8.0.1`：
-
-```sh
-git tag v8.0.1
-git push origin v8.0.1
-```
-
-[發佈工作流程](.github/workflows/publish.yaml)會核對標籤、執行測試、建置程式庫，再從 `dist/angular-orgchart` 發佈附有來源證明的 npm 套件。無須另行建立 GitHub Release。
-
 ## [線上範例](https://dabeng.github.io/angular-orgchart/)
 
 在左側目錄選擇範例，右側顯示互動預覽與可複製的 **Standalone Angular usage**。展開 **Use this example in your app**，即可查看所需的指令碼、提供者與資源。下列連結可直接開啟對應的 Angular 範例。

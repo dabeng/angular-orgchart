@@ -46,23 +46,6 @@ npm start
 
 [测试夹具](./test/fixtures)中的旧命令式页面仅供 Cypress 的兼容性服务使用；Pages 发布的是 Angular 演示站点及[独立示例源码](./demo/source)。要检查发布产物中的模板和资源，先构建库和演示站点，再运行 `node test/standalone/check-sources.mjs --pages`。
 
-### 发布
-
-**演示站点（GitHub Pages）：** 安装依赖（`npm ci`）后，使用有权推送到 `origin` 的 Git 账号运行 `npm run deploy:demo`。它只将 `dist/demo/browser` 的构建产物发布到专用的 `gh-pages` 分支，替换旧站点文件。首次推送后，在仓库 **Settings → Pages → Deploy from a branch** 选择 **gh-pages / (root)** 并保存。[站点首页](https://dabeng.github.io/angular-orgchart/)直接列出所有示例。只构建、不推送可用 `npm run build:demo`；两者都不会发布 npm 包。
-
-若 npm 尚无此包，先用拥有 `@dabeng` 权限的账号，在仓库根目录依次运行 `npm ci`、`npm test`、`npm run build:lib`、`npm publish ./dist/angular-orgchart --access public`，完成首次发布。
-
-后续版本使用 [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)。在 npm 包设置中选 GitHub Actions，所有者填 `dabeng`，仓库填 `angular-orgchart`，工作流文件名填 `publish.yaml`，勾选允许 `npm publish`，环境名留空。GitHub 无需保存 npm 令牌。
-
-同步更新[库的发布清单](projects/angular-orgchart/package.json)、工作区清单及锁文件并提交，然后给该提交打上对应的 `v` 标签。例如版本 `8.0.1`：
-
-```sh
-git tag v8.0.1
-git push origin v8.0.1
-```
-
-[发布工作流](.github/workflows/publish.yaml)会验证标签、运行测试、构建库，再从 `dist/angular-orgchart` 发布带来源证明的 npm 包。不必创建 GitHub Release。
-
 ## [在线示例](https://dabeng.github.io/angular-orgchart/)
 
 在左侧目录选择示例，右侧显示交互预览和可复制的 **Standalone Angular usage**。展开 **Use this example in your app** 查看示例需要的脚本、提供器和资源。下列链接可直接打开对应的 Angular 示例。
