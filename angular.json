@@ -4,7 +4,7 @@
     "angular-orgchart": {
       "projectType": "library", "root": "projects/angular-orgchart", "sourceRoot": "projects/angular-orgchart/src",
       "architect": {
-        "build": { "builder": "@angular/build:library", "options": { "outputPath": "dist/angular-orgchart", "assets": ["LICENSE", "README.md"], "tsConfig": "projects/angular-orgchart/tsconfig.lib.json" } },
+        "build": { "builder": "@angular/build:library", "options": { "outputPath": "dist/angular-orgchart", "tsConfig": "projects/angular-orgchart/tsconfig.lib.json" } },
         "test": { "builder": "@angular/build:unit-test", "options": { "tsConfig": "projects/angular-orgchart/tsconfig.spec.json", "buildTarget": "angular-orgchart-app:build:development", "include": ["lib/*.spec.ts"] } }
       }
     },

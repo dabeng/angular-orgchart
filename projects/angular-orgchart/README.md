@@ -1,8 +1,12 @@
 # Angular OrgChart
 
-Full API guide: [English](https://github.com/dabeng/angular-orgchart/blob/HEAD/README.md) | [简体中文](https://github.com/dabeng/angular-orgchart/blob/HEAD/README.zh-cn.md) | [繁體中文](https://github.com/dabeng/angular-orgchart/blob/HEAD/README.zh-tw.md)
+Full API guide: [English](https://github.com/dabeng/angular-orgchart/blob/HEAD/README.md) | [简体中文](https://github.com/dabeng/angular-orgchart/blob/HEAD/README.zh-cn.md) | [繁體中文](https://github.com/dabeng/angular-orgchart/blob/HEAD/README.zh-tw.md) · [Live demos](https://dabeng.github.io/angular-orgchart/)
 
-Standalone organization and family charts for Angular 22.3+. The chart owns its interaction and layout code; no `orgchart`, jQuery, React, or Zone.js dependency is required.
+Standalone organization and family charts for Angular 22.3 or later within Angular 22. The chart owns its interaction and layout code; no `orgchart`, jQuery, React, or Zone.js dependency is required. If you are upgrading from the legacy `NgModule` API, import `OrgChartComponent` directly and update your bindings as shown below.
+
+```sh
+npm install @dabeng/angular-orgchart
+```
 
 ```ts
 import { Component, viewChild } from '@angular/core';
