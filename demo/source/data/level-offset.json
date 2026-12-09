@@ -1,0 +1,49 @@
+{
+  "name": "Lao Lao",
+  "title": "general manager",
+  "children": [
+    {
+      "name": "Bo Miao",
+      "title": "department manager",
+      "levelOffset": 1,
+      "id": "person-2"
+    },
+    {
+      "name": "Su Miao",
+      "title": "department manager",
+      "children": [
+        {
+          "name": "Tie Hua",
+          "title": "senior engineer",
+          "id": "person-4"
+        },
+        {
+          "name": "Hei Hei",
+          "title": "senior engineer",
+          "children": [
+            {
+              "name": "Dan Dan",
+              "title": "engineer",
+              "id": "person-6"
+            }
+          ],
+          "id": "person-5"
+        },
+        {
+          "name": "Pang Pang",
+          "title": "senior engineer",
+          "levelOffset": 1,
+          "id": "person-7"
+        }
+      ],
+      "id": "person-3"
+    },
+    {
+      "name": "Hong Miao",
+      "title": "department manager",
+      "levelOffset": 2,
+      "id": "person-8"
+    }
+  ],
+  "id": "person-1"
+}
