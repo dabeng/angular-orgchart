@@ -6,7 +6,7 @@
 
 适用于 Angular 22 的独立组织架构图和家谱组件。布局和交互引擎随包发布，不依赖 jQuery 或 `orgchart`。这一版沿用了原版 OrgChart v8 的交互，但 Angular 的入口是独立组件，不是旧版 Angular 8 的 NgModule。
 
-**其他版本:** [Vanilla TypeScript](https://github.com/dabeng/OrgChart) · [Vanilla JavaScript](https://dabeng.github.io/orgchartjs/) · [Web Components](https://dabeng.github.io/webcomponents-orgchart/) · [Vue.js](https://dabeng.github.io/vue-orgchart/) · [React](https://dabeng.github.io/react-orgchart/)
+**其他版本:** [Vanilla TypeScript](https://github.com/dabeng/OrgChart) · [Vanilla JavaScript](https://github.com/dabeng/orgchartjs) · [Web Components](https://github.com/dabeng/webcomponents-orgchart) · [Vue.js](https://github.com/dabeng/vue-orgchart) · [React](https://github.com/dabeng/react-orgchart)
 
 ## 写在前面的话
 

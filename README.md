@@ -6,7 +6,7 @@
 
 Angular 22 standalone library and interactive examples based on the MIT-licensed OrgChart v8 behavior. The interaction engine is part of this package, not an `orgchart` npm dependency. The public Angular API uses signal inputs, live `TemplateRef` views, outputs, and automatic teardown. This is a new major version, not a drop-in replacement for the Angular 8 NgModule API.
 
-**Other versions:** [Vanilla TypeScript](https://github.com/dabeng/OrgChart) · [Vanilla JavaScript](https://dabeng.github.io/orgchartjs/) · [Web Components](https://dabeng.github.io/webcomponents-orgchart/) · [Vue.js](https://dabeng.github.io/vue-orgchart/) · [React](https://dabeng.github.io/react-orgchart/)
+**Other versions:** [Vanilla TypeScript](https://github.com/dabeng/OrgChart) · [Vanilla JavaScript](https://github.com/dabeng/orgchartjs) · [Web Components](https://github.com/dabeng/webcomponents-orgchart) · [Vue.js](https://github.com/dabeng/vue-orgchart) · [React](https://github.com/dabeng/react-orgchart)
 
 ## Foreword
 
