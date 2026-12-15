@@ -1,4 +1,4 @@
-![Angular OrgChart](../cover.jpg)
+![Angular OrgChart](../cover.png)
 
 # Angular OrgChart [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](../projects/angular-orgchart/LICENSE) [![npm version](https://img.shields.io/npm/v/@dabeng/angular-orgchart)](https://www.npmjs.com/package/@dabeng/angular-orgchart)
 
