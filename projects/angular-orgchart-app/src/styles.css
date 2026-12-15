@@ -1,15 +1,18 @@
 :root { font: 14px/1.5 system-ui, sans-serif; color: #242f3d; background: #f7f8fb; --line: #d7dce5; --accent: #9c2451; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-button, select, input, textarea { font: inherit; }
-button, select, input:not([type=checkbox]) { border: 1px solid var(--line); background: white; border-radius: 5px; padding: 5px 9px; color: inherit; }
+button:where(:not(.graph-toggle)), select, input, textarea { font: inherit; }
+button:where(:not(.graph-toggle)), select, input:not([type=checkbox]) { border: 1px solid var(--line); background: white; border-radius: 5px; padding: 5px 9px; color: inherit; }
 button, select { cursor: pointer; }
-button:hover:enabled, button[aria-pressed=true], button[aria-selected=true] { color: var(--accent); background: #f9eaf0; }
+button:where(:not(.graph-toggle)):hover:enabled, button[aria-pressed=true], button[aria-selected=true] { color: var(--accent); background: #f9eaf0; }
 button:disabled, select:disabled { opacity: .48; cursor: default; }
 .workbench { --header-height: 80px; display: grid; grid-template-columns: 235px minmax(0, 1fr); grid-template-rows: var(--header-height) 1fr; min-height: 100vh; }
-.app-header { position: sticky; top: 0; z-index: 8; grid-column: 1/-1; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: white; border-bottom: 1px solid var(--line); }
+.app-header { position: sticky; top: 0; z-index: 8; grid-column: 1/-1; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: #000; color: white; border-bottom: 1px solid #333; }
 .app-header h1 { margin: 0; font-size: 19px; } .version, .category-label, .metrics, .source-heading span { font-size: 12px; color: #606e7f; }
-.repository { margin-left: auto; color: #606e7f; text-decoration: none; }
+.project-links { display: flex; gap: 12px; margin-left: auto; }
+.project-links a, .app-header .version { color: #ddd; }
+.app-header :focus-visible { outline-color: white; }
+.app-header .icon-button:hover { color: black; background: #eee; }
 .sidebar { position: sticky; top: var(--header-height); height: calc(100dvh - var(--header-height)); overflow: auto; padding: 18px 14px; background: white; border-right: 1px solid var(--line); }
 .view-heading, .metrics, .direction-control, .source-heading, .edit-section header { display: flex; align-items: center; gap: 9px; }
 .sidebar nav h2 { margin: 20px 8px 5px; font-size: 12px; color: #687584; }

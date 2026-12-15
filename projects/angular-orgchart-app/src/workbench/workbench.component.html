@@ -1,11 +1,14 @@
-<div class="workbench" [class.sidebar-collapsed]="collapsed()">
+<div class="workbench" [class.sidebar-collapsed]="collapsed()" [attr.data-oc-theme]="theme()">
   <header class="app-header">
     <button class="desktop-menu icon-button" aria-controls="demo-sidebar" [title]="collapsed() ? 'Expand demos' : 'Collapse demos'" [attr.aria-label]="collapsed() ? 'Expand demos' : 'Collapse demos'" [attr.aria-expanded]="!collapsed()" (click)="collapsed.set(!collapsed())">
       @if (collapsed()) { <svg lucidePanelLeftOpen size="20"></svg> } @else { <svg lucidePanelLeftClose size="20"></svg> }
     </button>
     <button class="mobile-menu icon-button" aria-label="Demos" title="Demos" aria-controls="demo-sidebar" [attr.aria-expanded]="mobileOpen()" (click)="mobileOpen.set(!mobileOpen())"><svg lucideMenu size="20"></svg></button>
-    <img width="30" height="30" src="demo/img/logo.png" alt=""><h1>Angular OrgChart</h1><span class="version">Angular 22</span>
-    <a class="repository" href="https://github.com/dabeng/angular-orgchart">GitHub</a>
+    <img width="30" height="30" src="demo/img/logo.png" alt=""><h1>Angular OrgChart</h1><span class="version">9.0.0 · Angular 22</span>
+    <nav class="project-links" aria-label="Project links">
+      <a href="docs/index.html">Docs</a>
+      <a href="https://github.com/dabeng/angular-orgchart">GitHub</a>
+    </nav>
   </header>
   <aside id="demo-sidebar" class="sidebar" [class.open]="mobileOpen()">
     <label class="search-field"><svg lucideSearch size="16" aria-hidden="true"></svg><input type="search" aria-label="Search demos" [placeholder]="'Search within ' + demos.length + ' demos'" [value]="search()" (input)="search.set($event.target.value)"></label>
@@ -31,6 +34,10 @@
     </div>
     @if (current(); as ex) {
       <div class="toolbar" role="group" aria-label="Chart toolbar">
+        <label>Theme <select #palette [value]="theme()" (change)="theme.set(palette.value)">
+          <option value="green">Green</option><option value="red">Red</option><option value="blue">Blue</option>
+        </select></label>
+        @if (!ex.graph()) {
         <div class="direction-control" role="group" aria-label="Direction">
           @for (dir of directions; track dir[0]) {
             <button class="icon-button" [title]="dir[1]" [attr.aria-label]="dir[1]" [attr.aria-pressed]="(ex.options().direction ?? 't2b') === dir[0]"
@@ -40,34 +47,44 @@
         <select #layoutMenu aria-label="Layout" [value]="ex.options().compact ? 'compact' : (ex.options().verticalLevel ?? 999) < 999 ? 'vertical' : 'hierarchy'" (change)="layout(layoutMenu.value)">
           <option value="hierarchy">Hierarchy</option><option value="vertical">Vertical</option><option value="compact">Compact</option>
         </select>
+        }
         <span class="toolbar-separator" aria-hidden="true"></span>
         <button class="icon-button" title="Zoom out" aria-label="Zoom out" (click)="ex.zoom(.8)"><svg lucideZoomOut size="18"></svg></button>
         <button class="icon-button" title="Zoom in" aria-label="Zoom in" (click)="ex.zoom(1.2)"><svg lucideZoomIn size="18"></svg></button>
         <button class="icon-button" title="Reset view" aria-label="Reset view" (click)="ex.resetView()"><svg lucideFocus size="18"></svg></button>
-        <button class="icon-button" title="Expand all" aria-label="Expand all" (click)="ex.expandTo(999)"><svg lucideExpand size="18"></svg></button>
-        <button class="icon-button" title="Collapse all" aria-label="Collapse all" (click)="ex.expandTo(1)"><svg lucideMinus size="18"></svg></button><span class="spacer"></span>
+        @if (!ex.graph()) {
+          <button class="icon-button" title="Expand all" aria-label="Expand all" (click)="ex.expandTo(999)"><svg lucideExpand size="18"></svg></button>
+          <button class="icon-button" title="Collapse all" aria-label="Collapse all" (click)="ex.expandTo(1)"><svg lucideMinus size="18"></svg></button>
+        }<span class="spacer"></span>
         <button class="icon-button" title="View source" aria-label="View source" (click)="source.scrollIntoView()"><svg lucideCode size="18"></svg></button>
         <select #formatMenu aria-label="Export format" [value]="format()" (change)="format.set(formatMenu.value === 'pdf' ? 'pdf' : 'png')"><option value="png">PNG</option><option value="pdf">PDF</option></select>
         <button class="export-button" [disabled]="!ex.rows().length" (click)="ex.export(format())"><svg lucideDownload size="16"></svg>Export</button>
       </div>
       <div class="settings-row">
         @for (opt of toggles; track opt[0]) {
+          @if (!ex.graph() || opt[0] !== 'draggable') {
           <label><input #check type="checkbox" [checked]="ex.options()[opt[0]]" (change)="toggle(opt[0], check.checked)">{{ opt[1] }}</label>
+          }
         }
+        @if (!ex.graph()) {
         <label>Depth <input #depthInput type="number" aria-label="Expansion depth" min="1" max="999" [value]="depth()" (input)="depth.set(depthInput.valueAsNumber)"></label>
         <button class="icon-button" title="Apply depth" aria-label="Apply depth" [disabled]="!(depth() >= 1 && depth() <= 999 && depth() % 1 === 0)" (click)="ex.expandTo(depth())"><svg lucideCheck size="15"></svg></button>
+        }
         <label><svg lucideSearch size="14"></svg><input type="search" aria-label="Filter nodes" placeholder="Filter nodes" [value]="ex.filter()" (input)="ex.filterNodes($event.target.value)"></label>
         <button class="icon-button" title="Reload data" aria-label="Reload data" (click)="reload()"><svg lucideRefreshCw size="16"></svg></button>
       </div>
       @if (ex.error()) { <p role="alert">{{ ex.error() }} <button (click)="ex.error.set('')">Dismiss</button></p> }
     }
     @for (instance of [serial()]; track instance) {
-      <section class="preview" aria-label="Live Angular demo"><ng-container *ngComponentOutlet="active().component" /></section>
+      <section class="preview" aria-label="Live Angular demo">
+        @if (active().standalone) { <demo-standalone-preview [component]="active().component" /> }
+        @else { <ng-container *ngComponentOutlet="active().component" /> }
+      </section>
       @if (current(); as ex) {
-        @if (!active().id.startsWith('edit-')) { <demo-node-editor [example]="ex" /> }
+        @if (!ex.graph() && !active().id.startsWith('edit-')) { <demo-node-editor [example]="ex" /> }
         <section class="inspector" aria-label="Data inspector">
           <div class="inspector-tabs" role="tablist" aria-label="Data views">
-            @for (tab of tabs; track tab) {
+            @for (tab of ex.graph() ? graphTabs : tabs; track tab) {
               <button role="tab" [attr.aria-selected]="ex.tab() === tab" (click)="ex.inspect(tab)">{{ tab }}</button>
             }
           </div>
@@ -79,6 +96,7 @@
                 <button (click)="ex.applyJson()">Apply JSON</button>
               }
               @case ('Hierarchy') { <pre tabindex="0">{{ ex.hierarchy() | json }}</pre> }
+              @case ('Graph') { <pre tabindex="0">{{ ex.graph() | json }}</pre> }
               @case ('Flat records') { <pre tabindex="0">{{ ex.rows() | json }}</pre> }
               @case ('Reporting path') { <pre tabindex="0">{{ ex.path() | json }}</pre> }
               @case ('Relation state') { <pre tabindex="0">{{ ex.relations() | json }}</pre> }

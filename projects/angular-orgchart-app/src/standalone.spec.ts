@@ -13,6 +13,10 @@ import { DemoOndemandLoadingData } from '@demo-source/ondemand-loading-data.comp
 import { DemoGetFlatDatasource } from '@demo-source/get-flat-datasource.component';
 import { DemoIntegrateMap } from '@demo-source/integrate-map.component';
 import { DemoExpandToGivenDepth } from '@demo-source/expand-to-given-depth.component';
+import { DemoReorgTimeline } from '@demo-source/reorg-timeline.component';
+import { DemoJointVentures } from '@demo-source/joint-ventures.component';
+import { DemoBicycleParts } from '@demo-source/bicycle-parts.component';
+import { DemoMultiParent } from '@demo-source/multi-parent.component';
 import company from '@demo-source/data/company.json';
 import children from '@demo-source/data/descendants-n2.json';
 import ancestors from '@demo-source/data/ancestors-n1.json';
@@ -32,6 +36,35 @@ function render<T>(component: Type<T>) {
 }
 
 describe('standalone Angular usage (without site services or styles)', () => {
+  it('projects dated assignments and indirect equity without duplicating shared cards', () => {
+    const timeline = render(DemoReorgTimeline);
+    const api = timeline.fixture.componentInstance.chart().api()!;
+    const managers = () => api.getParents(timeline.host.querySelector<HTMLElement>('#Studio')!).map(node => node.id);
+    expect(managers()).toEqual(['Product', 'Design']);
+    timeline.fixture.componentInstance.snapshot('2025-07-01');
+    timeline.fixture.detectChanges();
+    expect(managers()).toEqual(['Design']);
+    const equity = render(DemoJointVentures);
+    expect(equity.all('#Delta')).toHaveLength(1);
+    expect(equity.host.textContent).toContain('52.5%');
+    equity.fixture.componentInstance.trace('Beacon');
+    equity.fixture.detectChanges();
+    expect(equity.host.textContent).toContain('47.5%');
+  });
+  it('retains the last good graph on invalid JSON and updates repeated parts in place', () => {
+    const graph = render(DemoMultiParent);
+    const assistant = graph.all('#assistant')[0];
+    graph.fixture.componentInstance.reload('{"nodes":[],"edges":[{"from":"a","to":"b"}]}');
+    graph.fixture.detectChanges();
+    expect(graph.host.textContent).toContain('Unknown graph edge endpoint');
+    expect(graph.all('#assistant')[0]).toBe(assistant);
+    const parts = render(DemoBicycleParts);
+    const bolt = parts.all('#brake-bolt')[0];
+    parts.fixture.componentInstance.order(5);
+    parts.fixture.detectChanges();
+    expect(parts.all('#brake-bolt')[0]).toBe(bolt);
+    expect(parts.host.textContent).toContain('M5: 30');
+  });
   for (const component of [DemoEditChart, DemoEditHybridChart]) {
     it(`adds, removes and resets a branch with ${component.name}`, () => {
       const { all, action, click } = render(component);

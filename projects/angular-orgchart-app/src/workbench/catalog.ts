@@ -48,8 +48,21 @@ import { DemoOptionsExportNavigation } from './examples/options-export-navigatio
 import { DemoOptionsHorizontalTemplate } from './examples/options-horizontal-template.component';
 import { DemoOptionsHybridNavigation } from './examples/options-hybrid-navigation.component';
 
+import { DemoKeyboardNavigation } from '@demo-source/keyboard-navigation.component';
+import { DemoSortSiblings } from '@demo-source/sort-siblings.component';
+import { DemoInsertSiblings } from '@demo-source/insert-siblings.component';
+import { DemoUpdateNode } from '@demo-source/update-node.component';
+import { DemoMultiParent } from '@demo-source/multi-parent.component';
+import { DemoLayeredLayout } from '@demo-source/layered-layout.component';
+import { DemoMatrixReporting } from '@demo-source/matrix-reporting.component';
+import { DemoGlobalReporting } from '@demo-source/global-reporting.component';
+import { DemoJointVentures } from '@demo-source/joint-ventures.component';
+import { DemoServiceCoverage } from '@demo-source/service-coverage.component';
+import { DemoReorgTimeline } from '@demo-source/reorg-timeline.component';
+import { DemoBicycleParts } from '@demo-source/bicycle-parts.component';
+
 export interface StandaloneSource { files: string[]; publicData?: string[]; assets?: string[] }
-export interface Demo { id: keyof typeof sources; name: string; category: string; subtitle: string; component: Type<ChartExample>; source: StandaloneSource }
+export interface Demo { id: keyof typeof sources; name: string; category: string; subtitle: string; component: Type<ChartExample | import('@demo-source/interactive-chart').InteractiveChart>; standalone?: boolean; source: StandaloneSource }
 const catalog: Omit<Demo, 'source'>[] = [
   { id: 'local-datasource', name: "Local datasource", category: 'Data', subtitle: "Bind a local team to the chart's data input. Open the JSON tab to see the records used by the component.", component: DemoLocalDatasource },
   { id: 'flat-datasource', name: "Flat datasource", category: 'Data', subtitle: "This demo builds a hierarchy from flat records linked by parent IDs.", component: DemoFlatDatasource },
@@ -97,6 +110,18 @@ const catalog: Omit<Demo, 'source'>[] = [
   { id: 'options-export-navigation', name: "Export and navigation", category: 'Combinations', subtitle: "Mixed options: bottom-to-top layout, custom fields, styling, pan, zoom and PDF export", component: DemoOptionsExportNavigation },
   { id: 'options-horizontal-template', name: "Horizontal layout and template", category: 'Combinations', subtitle: "Mixed options: horizontal layout, custom fields, template, icons and sibling toggles", component: DemoOptionsHorizontalTemplate },
   { id: 'options-hybrid-navigation', name: "Hybrid layout and navigation", category: 'Combinations', subtitle: "Mixed options: hybrid layout, visible depth, sibling toggles, pan, zoom and minimap", component: DemoOptionsHybridNavigation },
+  { id: 'keyboard-navigation', name: "Keyboard navigation", category: 'Navigation', subtitle: "Use Tab or Shift + Tab to enter or leave the chart. Press Enter or Space on a card to expand or collapse its reports.", component: DemoKeyboardNavigation, standalone: true },
+  { id: 'sort-siblings', name: "Sort siblings", category: 'Editing', subtitle: "Drag a team toward either edge of a sibling. The blue line shows its new position. Enable manager changes to also drop a team in the center of another node.", component: DemoSortSiblings, standalone: true },
+  { id: 'insert-siblings', name: "Insert siblings", category: 'Editing', subtitle: "Each click inserts two teams next to Design. Compare the chart with the exported order: the teams stay in the order they were passed to addSiblings. No dragging is needed.", component: DemoInsertSiblings, standalone: true },
+  { id: 'update-node', name: "Update node", category: 'Editing', subtitle: "Collapse the Engineering lead's team, then edit the lead below. The branch stays collapsed. The note is saved in JSON even though it is not shown on the chart.", component: DemoUpdateNode, standalone: true },
+  { id: 'multi-parent', name: "Multi parent", category: 'Multi-parent graphs', subtitle: "The shared assistant reports to the sponsor, finance lead and operations lead. Collapse their reports one at a time: only closing the last path hides the assistant. The specialist also reports directly to Finance. Click or tab to a card to trace just its managers and direct reports; press Escape to see all relationships again.", component: DemoMultiParent, standalone: true },
+  { id: 'layered-layout', name: "Layered layout", category: 'Multi-parent graphs', subtitle: "A and B manage X; B and C manage Y. Z reports directly to A, X and Y. Follow A's line past the middle row. A break at a crossing is not a junction.", component: DemoLayeredLayout, standalone: true },
+  { id: 'matrix-reporting', name: "Matrix reporting", category: 'Multi-parent graphs', subtitle: "Lin reports to Engineering for professional development and to the Project lead for delivery. Neither manager is primary. Click or tab to a card to read its reporting relationships.", component: DemoMatrixReporting, standalone: true },
+  { id: 'global-reporting', name: "Global reporting", category: 'Multi-parent graphs', subtitle: "Start with the regional chain of command. Add functional reporting to see the global R&D lead's remit across Shanghai and Berlin. The lab teams and their local leads still appear once each.", component: DemoGlobalReporting, standalone: true },
+  { id: 'joint-ventures', name: "Joint ventures", category: 'Applications', subtitle: "A line goes from an investor to a company it owns. Several paths can lead from one investor to Delta. Multiply the stakes along each path, then add the results. These are economic interests, not voting rights.", component: DemoJointVentures, standalone: true },
+  { id: 'service-coverage', name: "Service coverage", category: 'Applications', subtitle: "Read the same coverage matrix in two directions: which teams support a service, or which services depend on a team? These lines represent assignments, not management.", component: DemoServiceCoverage, standalone: true },
+  { id: 'reorg-timeline', name: "Reorg timeline", category: 'Applications', subtitle: "Studio moves from Product to Design. During the handover both directors manage the same team. Its research group moves with it, without anyone being duplicated.", component: DemoReorgTimeline, standalone: true },
+  { id: 'bicycle-parts', name: "Bicycle parts", category: 'Applications', subtitle: "This partial bill of materials covers a bicycle's brakes and bottle cage. Each card shows the quantity per parent and the quantity for the order. The same M5 bolt has two positions in the tree but only one line on the picking list.", component: DemoBicycleParts, standalone: true },
 ];
 
 export const demos: Demo[] = catalog.map(demo => ({ ...demo, source: sources[demo.id] }));

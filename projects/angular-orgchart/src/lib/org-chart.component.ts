@@ -1,7 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { AfterViewInit, ApplicationRef, ChangeDetectionStrategy, Component, DestroyRef, ElementRef,
   EmbeddedViewRef, PLATFORM_ID, SimpleChanges, TemplateRef, ViewEncapsulation, inject, input, output, signal } from '@angular/core';
-import Engine from './engine.mjs';
+import Engine from './engine';
 import type { ChartApi, ChartNode, ChartOptions, ChartSource } from './chart-api';
 
 export interface NodeContext { $implicit: ChartNode }
@@ -30,6 +30,7 @@ export class OrgChartComponent implements AfterViewInit {
     inject(DestroyRef).onDestroy(() => {
       this.observer?.disconnect();
       this.host.removeEventListener('click', this.onClick);
+      this.host.removeEventListener('update.orgchart', this.onUpdate);
       this.instance()?.destroy();
       for (const view of this.views.values()) view.destroy();
       this.views.clear();
@@ -44,6 +45,7 @@ export class OrgChartComponent implements AfterViewInit {
     const chart = new ChartEngine(this.host, options);
     this.instance.set(chart);
     this.host.addEventListener('click', this.onClick);
+    this.host.addEventListener('update.orgchart', this.onUpdate);
     this.ready.emit(chart);
   }
 
@@ -68,6 +70,12 @@ export class OrgChartComponent implements AfterViewInit {
   private readonly onClick = (event: MouseEvent) => {
     const node = (event.target as Element | null)?.closest<HTMLElement & { __ocNodeData?: ChartNode }>('.node');
     if (node?.__ocNodeData && node.closest('.orgchart') === this.instance()?.chart) this.nodeClick.emit(node.__ocNodeData);
+  };
+
+  private readonly onUpdate = (event: Event) => {
+    // updateNode patches the record used as the view context without remounting its DOM.
+    const node = event.target as HTMLElement;
+    this.views.get(node)?.detectChanges();
   };
 
   private templateOptions(): Pick<ChartOptions, 'createNode' | 'nodeTemplate'> {

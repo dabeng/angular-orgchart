@@ -2,6 +2,7 @@
   "local-datasource": {
     "files": [
       "local-datasource.component.ts",
+      "grid-paper.directive.ts",
       "data/local-datasource.json"
     ]
   },
@@ -350,6 +351,88 @@
     "files": [
       "options-hybrid-navigation.component.ts",
       "data/options-hybrid-navigation.json"
+    ]
+  },
+  "keyboard-navigation": {
+    "files": [
+      "keyboard-navigation.component.ts",
+      "interactive-chart.ts"
+    ]
+  },
+  "sort-siblings": {
+    "files": [
+      "sort-siblings.component.ts",
+      "interactive-chart.ts"
+    ]
+  },
+  "insert-siblings": {
+    "files": [
+      "insert-siblings.component.ts",
+      "interactive-chart.ts"
+    ]
+  },
+  "update-node": {
+    "files": [
+      "update-node.component.ts",
+      "interactive-chart.ts"
+    ]
+  },
+  "multi-parent": {
+    "files": [
+      "multi-parent.component.ts",
+      "interactive-chart.ts",
+      "data/multi-parent.json"
+    ],
+    "assets": [
+      "js/html2canvas.min.js",
+      "js/jspdf.umd.min.js"
+    ]
+  },
+  "layered-layout": {
+    "files": [
+      "layered-layout.component.ts",
+      "interactive-chart.ts"
+    ]
+  },
+  "matrix-reporting": {
+    "files": [
+      "matrix-reporting.component.ts",
+      "interactive-chart.ts",
+      "data/matrix-reporting.json"
+    ]
+  },
+  "global-reporting": {
+    "files": [
+      "global-reporting.component.ts",
+      "interactive-chart.ts",
+      "data/global-reporting.json"
+    ]
+  },
+  "joint-ventures": {
+    "files": [
+      "joint-ventures.component.ts",
+      "interactive-chart.ts",
+      "data/joint-ventures.json"
+    ]
+  },
+  "service-coverage": {
+    "files": [
+      "service-coverage.component.ts",
+      "interactive-chart.ts"
+    ]
+  },
+  "reorg-timeline": {
+    "files": [
+      "reorg-timeline.component.ts",
+      "interactive-chart.ts",
+      "data/reorg-timeline.json"
+    ]
+  },
+  "bicycle-parts": {
+    "files": [
+      "bicycle-parts.component.ts",
+      "interactive-chart.ts",
+      "data/bicycle-parts.json"
     ]
   }
 }

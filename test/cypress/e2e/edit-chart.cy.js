@@ -98,3 +98,23 @@ describe('Edit Chart', () => {
   });
 
 });
+
+describe('Update and export node content', () => {
+  it('saves edits to JSON without reopening the edited branch', () => {
+    cy.visit('#/update-node');
+    cy.get('#lead').focus().children('.bottomEdge').click();
+    cy.get('#engineer').should('not.be.visible');
+    cy.contains('.preview label', 'Name').find('input').clear().type('Alex');
+    cy.contains('.preview label', 'Job title').find('input').clear().type('Staff engineer');
+    cy.contains('.preview label', 'Note').find('input').type('Mentor');
+    cy.contains('button', 'Apply changes').click();
+    cy.get('#lead > .title').should('have.text', 'Alex');
+    cy.get('#lead > .content').should('have.text', 'Staff engineer');
+    cy.get('#engineer').should('not.be.visible');
+    cy.get('.preview pre').should($output => {
+      const edited = JSON.parse($output.text()).children.find(node => node.id === 'lead');
+      expect(edited).to.include({ name: 'Alex', title: 'Staff engineer', note: 'Mentor' });
+      expect(edited.children[0].id).to.equal('engineer');
+    });
+  });
+});

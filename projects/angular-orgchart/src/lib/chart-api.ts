@@ -3,7 +3,18 @@ export interface ChartNode {
   children?: ChartNode[] | ChartNode[][];
 }
 
-export type ChartSource = ChartNode | readonly ChartNode[] | readonly ChartNode[][] | HTMLUListElement;
+export type NodeId = string | number;
+export interface GraphEdge { from: NodeId; to: NodeId; kind?: string }
+export interface EdgeType { label?: string; lineStyle?: 'solid' | 'dashed' }
+export interface GraphData {
+  nodes: (ChartNode & { children?: never; parent_id?: never })[];
+  edges: GraphEdge[];
+}
+export type NodePatch = Record<string, unknown> & Partial<Record<
+  'id' | 'children' | 'parent_id' | 'parentId' | 'family_id' | 'level' | 'relationship' |
+  'className' | 'collapsed' | 'compact' | 'hybrid' | 'vertical' | 'associatedCompact' | 'outsider', never>>;
+export type SiblingPosition = 'before' | 'after';
+export type ChartSource = ChartNode | readonly ChartNode[] | readonly ChartNode[][] | HTMLUListElement | GraphData;
 export type Relation = 'parent' | 'children' | 'siblings';
 export type Side = 'left' | 'right';
 type Extension = 'png' | 'pdf';
@@ -12,6 +23,8 @@ type Icon = 'theme' | 'parentNode' | 'expandToUp' | 'collapseToDown' | 'collapse
 
 export interface ChartOptions {
   data?: ChartSource;
+  dataFormat?: 'auto' | 'tree' | 'graph';
+  edgeTypes?: Record<string, EdgeType>;
   pan?: boolean;
   zoom?: boolean;
   minimap?: boolean;
@@ -34,6 +47,8 @@ export interface ChartOptions {
   exportScale?: number;
   chartClass?: string;
   draggable?: boolean;
+  sortableSiblings?: boolean;
+  keyboardNavigation?: boolean;
   drag?: boolean;
   dropCriteria?: (draggedNode: HTMLElement, dragZone: HTMLElement | null, dropZone: HTMLElement) => boolean;
   icons?: Partial<Record<Icon, string>>;
@@ -54,12 +69,17 @@ export interface ChartApi {
   addAncestors(data: ChartNode, parentId: string | number): void;
   addDescendants(data: ChartNode[] | ChartNode[][], parent: HTMLElement): void;
   addParent(currentRoot: HTMLElement, data: ChartNode): void;
-  addSiblings(node: HTMLElement, data: ChartNode[] | ChartNode[][]): void;
+  addSiblings(node: HTMLElement, data: ChartNode | ChartNode[] | ChartNode[][]): void;
+  addSiblings(node: HTMLElement, data: ChartNode[] | ChartNode[][], position?: SiblingPosition): void;
   addChildren(node: HTMLElement, data: ChartNode[] | ChartNode[][]): void;
   removeNodes(node: HTMLElement): void;
+  updateNode(id: NodeId, patch: NodePatch): HTMLElement | null;
+  getGraph(): GraphData;
+  getEdges(filter?: Partial<GraphEdge>): GraphEdge[];
+  getParents(node: HTMLElement): HTMLElement[];
   getHierarchy(includeNodeData?: boolean): ChartNode | ChartNode[][] | string;
   getFlatDatasource(): ChartNode[] | string;
-  getNodeState(node: HTMLElement, relation: Relation): { exist: boolean; visible: boolean };
+  getNodeState(node: HTMLElement, relation?: Relation | 'self'): { exist: boolean; visible: boolean };
   getParent(node: HTMLElement): HTMLElement | null;
   getChildren(node: HTMLElement): HTMLElement[];
   getSiblings(node: HTMLElement): HTMLElement[];

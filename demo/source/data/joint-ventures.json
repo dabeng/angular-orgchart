@@ -1,0 +1,37 @@
+[
+  {
+    "from": "Atlas",
+    "to": "Harbor",
+    "percent": 60
+  },
+  {
+    "from": "Beacon",
+    "to": "Harbor",
+    "percent": 40
+  },
+  {
+    "from": "Atlas",
+    "to": "Foundry",
+    "percent": 20
+  },
+  {
+    "from": "Harbor",
+    "to": "Foundry",
+    "percent": 50
+  },
+  {
+    "from": "Beacon",
+    "to": "Foundry",
+    "percent": 30
+  },
+  {
+    "from": "Harbor",
+    "to": "Delta",
+    "percent": 25
+  },
+  {
+    "from": "Foundry",
+    "to": "Delta",
+    "percent": 75
+  }
+]

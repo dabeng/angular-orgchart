@@ -1,7 +1,7 @@
 import { DestroyRef, Directive, Injectable, WritableSignal, computed, inject, signal } from '@angular/core';
-import type { ChartApi, ChartNode, ChartOptions, ChartSource, Relation } from '@dabeng/angular-orgchart';
+import type { ChartApi, ChartNode, ChartOptions, ChartSource, GraphData, Relation } from '@dabeng/angular-orgchart';
 
-export type DataTab = 'Hierarchy' | 'Flat records' | 'Reporting path' | 'Relation state' | 'Datasource';
+export type DataTab = 'Graph' | 'Hierarchy' | 'Flat records' | 'Reporting path' | 'Relation state' | 'Datasource';
 
 /** Allows the surrounding workbench to inspect the currently mounted example. */
 @Injectable({ providedIn: 'root' })
@@ -16,6 +16,7 @@ export abstract class ChartExample {
   readonly api = signal<ChartApi | null>(null);
   readonly selected = signal<ChartNode | null>(null);
   readonly hierarchy = signal<ChartNode | ChartNode[][] | string | null>(null);
+  readonly graph = signal<GraphData | null>(null);
   readonly rows = signal<ChartNode[]>([]);
   readonly path = signal<ChartNode[]>([]);
   readonly relations = signal<Partial<Record<Relation, { exist: boolean; visible: boolean }>>>({});
@@ -44,7 +45,7 @@ export abstract class ChartExample {
     this.selection.current.set(this);
     this.elapsed.set(Math.round(performance.now() - this.started));
     const changed = () => this.scheduleRefresh();
-    for (const event of ['nodedrop', 'show-children', 'hide-children', 'show-parent', 'hide-parent', 'show-siblings', 'hide-siblings', 'init']) {
+    for (const event of ['update', 'nodedrop', 'show-children', 'hide-children', 'show-parent', 'hide-parent', 'show-siblings', 'hide-siblings', 'init']) {
       api.chartContainer.addEventListener(`${event}.orgchart`, changed, true);
       this.destroyRef.onDestroy(() => api.chartContainer.removeEventListener(`${event}.orgchart`, changed, true));
     }
@@ -59,9 +60,19 @@ export abstract class ChartExample {
   refresh() {
     const api = this.api();
     if (!api) return;
-    this.hierarchy.set(api.getHierarchy(true));
-    const flat = api.getFlatDatasource();
-    this.rows.set(typeof flat === 'string' ? [] : flat);
+    if (api.chart?.classList.contains('graph-chart')) {
+      const graph = api.getGraph();
+      this.graph.set(graph);
+      this.hierarchy.set(null);
+      this.rows.set(graph.nodes);
+      if (!['Datasource', 'Graph', 'Relation state'].includes(this.tab())) this.tab.set('Graph');
+    } else {
+      this.graph.set(null);
+      if (this.tab() === 'Graph') this.tab.set('Hierarchy');
+      this.hierarchy.set(api.getHierarchy(true));
+      const flat = api.getFlatDatasource();
+      this.rows.set(typeof flat === 'string' ? [] : flat);
+    }
     this.refreshSelection();
   }
   key(node: ChartNode) { return String(node[this.options().nodeId ?? 'id']); }
@@ -98,12 +109,15 @@ export abstract class ChartExample {
     if (!api || !node) return;
     if (this.report()) this.path().forEach(row => mark(this.element(row), 'path'));
     else if (this.tab() === 'Relation state') {
-      mark(api.getParent(node), 'parent');
+      api.getParents(node).forEach(n => mark(n, 'parent'));
       api.getChildren(node).forEach(n => mark(n, 'children'));
       api.getSiblings(node).forEach(n => mark(n, 'siblings'));
     }
   }
-  inspect(tab: DataTab) { this.tab.set(tab); this.paintRelationships(); }
+  inspect(tab: DataTab) {
+    if (tab === 'Datasource' && this.graph()) this.json.set(JSON.stringify(this.api()!.getGraph(), null, 2));
+    this.tab.set(tab); this.paintRelationships();
+  }
   useList(list: HTMLUListElement) {
     this.data.set(list);
     this.scheduleRefresh();
@@ -132,6 +146,13 @@ export abstract class ChartExample {
   applyJson() {
     this.run(() => {
       const data: unknown = JSON.parse(this.json());
+      if (this.graph()) {
+        const graph = data as Partial<GraphData> | null;
+        if (!Array.isArray(graph?.nodes) || !Array.isArray(graph.edges)) throw new Error('Expected nodes and edges arrays.');
+        this.api()!.init({ data: { nodes: graph.nodes, edges: graph.edges } });
+        this.selected.set(null);
+        return;
+      }
       this.validateDatasource(data, this.options().nodeId ?? 'id');
       this.replaceData(data);
     });

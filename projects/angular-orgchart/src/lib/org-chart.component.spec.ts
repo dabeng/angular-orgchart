@@ -46,13 +46,40 @@ describe('OrgChartComponent', () => {
     const host = fixture.componentInstance;
     const chart = host.chart().api()!;
     const leaf = chart.chart!.querySelector<HTMLElement>('#leaf')!;
-    leaf.querySelector('button')!.click();
-    expect(host.select).toHaveBeenCalledWith('Leaf');
-    expect(host.clicked()).toBe('Leaf');
+    const button = leaf.querySelector('button')!;
+    chart.updateNode('leaf', { name: 'Updated' });
+    expect(leaf.querySelector('button')).toBe(button);
+    expect(button.textContent).toBe('Updated');
+    button.click();
+    expect(host.select).toHaveBeenCalledWith('Updated');
+    expect(host.clicked()).toBe('Updated');
+    expect(host.data.children[0].name).toBe('Leaf');
     chart.removeNodes(leaf);
     await Promise.resolve();
     expect(onRemoval).toHaveBeenCalledTimes(1);
     fixture.destroy();
     expect(onRemoval).toHaveBeenCalledTimes(2);
+  });
+
+  it('uses the same Angular template for a shared graph node and cleans it up on replacement', async () => {
+    onRemoval.mockClear();
+    const fixture = TestBed.createComponent(TemplateHost);
+    fixture.detectChanges();
+    const chart = fixture.componentInstance.chart().api()!;
+    chart.init({ data: { nodes: ['a', 'b', 'c'].map(id => ({ id, name: id })),
+      edges: [{ from: 'a', to: 'c', kind: 'mentor' }, { from: 'b', to: 'c' }] } });
+    const c = chart.chart!.querySelector<HTMLElement>('#c')!;
+    const parents = chart.getParents(c);
+    expect(parents.map(p => p.id)).toEqual(['a', 'b']);
+    chart.hideChildren(parents[0]);
+    expect(chart.getNodeState(c).visible).toBe(true);
+    chart.updateNode('c', { name: 'Shared' });
+    c.querySelector('button')!.click();
+    expect(fixture.componentInstance.clicked()).toBe('Shared');
+    expect(chart.getEdges({ kind: 'mentor' })).toEqual([{ from: 'a', to: 'c', kind: 'mentor' }]);
+    await Promise.resolve();
+    expect(onRemoval).toHaveBeenCalledTimes(2);
+    fixture.destroy();
+    expect(onRemoval).toHaveBeenCalledTimes(5);
   });
 });

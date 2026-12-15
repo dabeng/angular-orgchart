@@ -3,12 +3,13 @@ import { OrgChartComponent, type ChartOptions, type ChartSource } from '@dabeng/
 import { ChartExample } from '../chart-example';
 import team from '@demo-source/data/local-datasource.json';
 import { chartOptions } from '@demo-source/local-datasource.component';
+import { GridPaper } from '@demo-source/grid-paper.directive';
 
 @Component({
   selector: 'demo-local-datasource',
-  imports: [OrgChartComponent],
+  imports: [OrgChartComponent, GridPaper],
   template: `
-    <angular-orgchart [data]="data()" [options]="options()"
+    <angular-orgchart gridPaper [data]="data()" [options]="options()"
       (ready)="connect($event)" (nodeClick)="select($event)" />
   `
 })

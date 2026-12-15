@@ -5,6 +5,7 @@ import { demos } from './catalog';
 import { DemoSelection, type DataTab } from './chart-example';
 import { NodeEditor } from './node-editor.component';
 import { SourcePanel } from './source-panel.component';
+import { StandalonePreview } from './standalone-preview.component';
 
 function demoAtLocation() {
   const key = location.hash.replace(/^#\/?/, '') || new URLSearchParams(location.search).get('demo');
@@ -13,7 +14,7 @@ function demoAtLocation() {
 
 @Component({
   selector: 'app-root',
-  imports: [DecimalPipe, JsonPipe, NgComponentOutlet, NodeEditor, SourcePanel, LucideDynamicIcon, LucideCheck, LucideCode, LucideDownload, LucideExpand, LucideFocus, LucideMenu, LucideMinus, LucidePanelLeftClose, LucidePanelLeftOpen, LucideRefreshCw, LucideSearch, LucideZoomIn, LucideZoomOut],
+  imports: [DecimalPipe, JsonPipe, NgComponentOutlet, NodeEditor, SourcePanel, StandalonePreview, LucideDynamicIcon, LucideCheck, LucideCode, LucideDownload, LucideExpand, LucideFocus, LucideMenu, LucideMinus, LucidePanelLeftClose, LucidePanelLeftOpen, LucideRefreshCw, LucideSearch, LucideZoomIn, LucideZoomOut],
   templateUrl: './workbench.component.html'
 })
 export class Workbench {
@@ -25,10 +26,12 @@ export class Workbench {
   readonly mobileOpen = signal(false);
   readonly collapsed = signal(false);
   readonly depth = signal(2);
+  readonly theme = signal('green');
   readonly format = signal<'png' | 'pdf'>(this.active().id.includes('pdf') || this.active().id === 'options-export-navigation' ? 'pdf' : 'png');
   readonly directions = [['t2b', 'Top to bottom', LucideArrowDown], ['b2t', 'Bottom to top', LucideArrowUp], ['l2r', 'Left to right', LucideArrowRight], ['r2l', 'Right to left', LucideArrowLeft]] as const;
   readonly toggles = [['pan', 'Pan'], ['zoom', 'Zoom'], ['minimap', 'Minimap'], ['draggable', 'Drag and drop']] as const;
   readonly tabs: DataTab[] = ['Hierarchy', 'Flat records', 'Reporting path', 'Relation state', 'Datasource'];
+  readonly graphTabs: DataTab[] = ['Graph', 'Relation state', 'Datasource'];
   readonly groups = computed(() => [...new Set(demos.map(d => d.category))].map(category => ({
     category, items: demos.filter(d => d.category === category && (d.name + d.id).toLowerCase().includes(this.search().toLowerCase().trim()))
   })).filter(group => group.items.length));

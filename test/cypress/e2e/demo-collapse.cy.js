@@ -58,6 +58,10 @@ function sampleClick(node, selector, expanded, key) {
     return activate.then(() => {
       expect(sampled, 'animation was sampled on click').to.equal(true);
       leave(node);
+      if (key) {
+        expect(node.ownerDocument.activeElement, 'keyboard focus survives mouseleave').to.equal(button);
+        button.blur();
+      }
       expect(node.querySelector(':scope > .edge, :scope > .toggleBtn'), 'controls leave during animation').to.equal(null);
       hover(node);
       activeAnimations.forEach((animation) => animation.finish());
@@ -136,7 +140,7 @@ function assertSettled(node, targets, expanded) {
 
 const allPages = Cypress.expose('chartDemoPages');
 const pagePattern = Cypress.expose('collapsePagePattern');
-const pages = allPages.filter((page) => !pagePattern || new RegExp(pagePattern).test(page));
+const pages = Cypress.expose('compatibilityPages').filter((page) => !pagePattern || new RegExp(pagePattern).test(page));
 const directionalPages = ['toggle-sibs-resp.html', 'options-horizontal-template.html', 'options-hybrid-navigation.html'];
 
 function discoverCases(chart, page) {
@@ -192,7 +196,10 @@ function exerciseCase(page, testCase) {
         cy.wrap(Cypress.$(node), { log: false }).should(loose ? 'have.class' : 'not.have.class', 'looseMode');
         cy.wrap(Cypress.$(node), { log: false }).children(loose ? '.backToCompactSymbol' : '.backToLooseSymbol').should('be.visible');
         cy.wrap(Cypress.$(node), { log: false }).children(loose ? '.backToLooseSymbol' : '.backToCompactSymbol').should('not.be.visible');
-        cy.then(() => leave(node));
+        cy.then(() => {
+          leave(node);
+          if (iteration % 2) node.ownerDocument.activeElement.blur();
+        });
         cy.wrap(Cypress.$(node), { log: false }).children(controls).should('not.exist');
       });
       return;
