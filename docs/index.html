@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angular OrgChart API · Documentation</title>
+  <link rel="icon" href="./logo.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header"><div class="topbar">
+    <a class="brand" href="./index.html"><img src="./logo.png" alt="">Angular OrgChart <span>Documentation</span></a>
+    <nav class="site-links" aria-label="OrgChart">
+      <a href="./../">Demos</a><a href="https://github.com/dabeng/angular-orgchart">GitHub</a>
+    </nav>
+    <nav class="languages" aria-label="Language"><a href="./index.html" lang="en" hreflang="en" aria-current="page">English</a><a href="./zh-cn/index.html" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="./zh-tw/index.html" lang="zh-TW" hreflang="zh-TW">繁體中文</a></nav>
+  </div></header>
+  <div class="layout">
+    <nav class="sidebar section-tree" aria-label="On this page"><ul><li><a href="#foreword">Foreword</a></li><li><a href="#features">Features</a></li><li><a href="#whats-new-in-900">What's new in 9.0.0</a></li><li><a href="#installation">Installation</a></li><li><a href="#development">Development</a></li><li><details class="disclosure"><summary>Demos</summary><ul><li><a href="#demos" aria-label="Go to section: Demos">Go to section</a></li><li><a href="#how-to-start-up-demos-locally">How to start up demos locally</a></li><li><a href="#expandcollapse-regression-tests">Expand/collapse regression tests</a></li><li><a href="#family-tree-regression-tests">Family tree regression tests</a></li></ul></details></li><li><details class="disclosure"><summary>Usage</summary><ul><li><a href="#usage" aria-label="Go to section: Usage">Go to section</a></li><li><a href="#instantiation-statement">Instantiation Statement</a></li><li><a href="#angular-bindings">Angular bindings</a></li><li><details class="disclosure"><summary>Structure of Datasource</summary><ul><li><a href="#structure-of-datasource" aria-label="Go to section: Structure of Datasource">Go to section</a></li><li><a href="#flat-arrays-with-parent_id">Flat Arrays with parent_id</a></li></ul></details></li><li><a href="#data-props">Data Props</a></li><li><a href="#options">Options</a></li><li><details class="disclosure"><summary>Methods</summary><ul><li><a href="#methods" aria-label="Go to section: Methods">Go to section</a></li><li><a href="#data-and-lifecycle-contracts">Data and lifecycle contracts</a></li><li><a href="#api-reference">API reference</a></li><li><a href="#init">init</a></li><li><a href="#destroy">destroy</a></li><li><a href="#setoptions">setOptions</a></li><li><a href="#attachminimap">attachMinimap</a></li><li><a href="#detachminimap">detachMinimap</a></li><li><a href="#updateminimap">updateMinimap</a></li><li><a href="#addancestors">addAncestors</a></li><li><a href="#adddescendants">addDescendants</a></li><li><a href="#addparent">addParent</a></li><li><a href="#addsiblings">addSiblings</a></li><li><a href="#addchildren">addChildren</a></li><li><a href="#removenodes">removeNodes</a></li><li><a href="#gethierarchy">getHierarchy</a></li><li><a href="#getflatdatasource">getFlatDatasource</a></li><li><a href="#hideparent">hideParent</a></li><li><a href="#showparent">showParent</a></li><li><a href="#hidechildren">hideChildren</a></li><li><a href="#showchildren">showChildren</a></li><li><a href="#hidesiblings">hideSiblings</a></li><li><a href="#showsiblings">showSiblings</a></li><li><a href="#getnodestate">getNodeState</a></li><li><a href="#getrelatednodes">getRelatedNodes</a></li><li><a href="#getparent">getParent</a></li><li><a href="#getsiblings">getSiblings</a></li><li><a href="#getchildren">getChildren</a></li><li><a href="#setchartscale">setChartScale</a></li><li><a href="#export">export</a></li><li><a href="#exportpng">exportPNG</a></li><li><a href="#exportpdf">exportPDF</a></li></ul></details></li><li><a href="#events">Events</a></li><li><details class="disclosure"><summary>Tips</summary><ul><li><a href="#tips" aria-label="Go to section: Tips">Go to section</a></li><li><a href="#how-do-i-hide-the-default-expandcollapse-arrows">How do I hide the default expand/collapse arrows?</a></li><li><a href="#why-cant-i-see-the-chart-after-panning">Why can’t I see the chart after panning?</a></li></ul></details></li></ul></details></li><li><a href="#browser-compatibility">Browser Compatibility</a></li></ul></nav>
+    <details class="mobile-toc disclosure">
+      <summary>Browse sections</summary>
+      <nav class="section-tree" aria-label="On this page"><ul><li><a href="#foreword">Foreword</a></li><li><a href="#features">Features</a></li><li><a href="#whats-new-in-900">What's new in 9.0.0</a></li><li><a href="#installation">Installation</a></li><li><a href="#development">Development</a></li><li><details class="disclosure"><summary>Demos</summary><ul><li><a href="#demos" aria-label="Go to section: Demos">Go to section</a></li><li><a href="#how-to-start-up-demos-locally">How to start up demos locally</a></li><li><a href="#expandcollapse-regression-tests">Expand/collapse regression tests</a></li><li><a href="#family-tree-regression-tests">Family tree regression tests</a></li></ul></details></li><li><details class="disclosure"><summary>Usage</summary><ul><li><a href="#usage" aria-label="Go to section: Usage">Go to section</a></li><li><a href="#instantiation-statement">Instantiation Statement</a></li><li><a href="#angular-bindings">Angular bindings</a></li><li><details class="disclosure"><summary>Structure of Datasource</summary><ul><li><a href="#structure-of-datasource" aria-label="Go to section: Structure of Datasource">Go to section</a></li><li><a href="#flat-arrays-with-parent_id">Flat Arrays with parent_id</a></li></ul></details></li><li><a href="#data-props">Data Props</a></li><li><a href="#options">Options</a></li><li><details class="disclosure"><summary>Methods</summary><ul><li><a href="#methods" aria-label="Go to section: Methods">Go to section</a></li><li><a href="#data-and-lifecycle-contracts">Data and lifecycle contracts</a></li><li><a href="#api-reference">API reference</a></li><li><a href="#init">init</a></li><li><a href="#destroy">destroy</a></li><li><a href="#setoptions">setOptions</a></li><li><a href="#attachminimap">attachMinimap</a></li><li><a href="#detachminimap">detachMinimap</a></li><li><a href="#updateminimap">updateMinimap</a></li><li><a href="#addancestors">addAncestors</a></li><li><a href="#adddescendants">addDescendants</a></li><li><a href="#addparent">addParent</a></li><li><a href="#addsiblings">addSiblings</a></li><li><a href="#addchildren">addChildren</a></li><li><a href="#removenodes">removeNodes</a></li><li><a href="#gethierarchy">getHierarchy</a></li><li><a href="#getflatdatasource">getFlatDatasource</a></li><li><a href="#hideparent">hideParent</a></li><li><a href="#showparent">showParent</a></li><li><a href="#hidechildren">hideChildren</a></li><li><a href="#showchildren">showChildren</a></li><li><a href="#hidesiblings">hideSiblings</a></li><li><a href="#showsiblings">showSiblings</a></li><li><a href="#getnodestate">getNodeState</a></li><li><a href="#getrelatednodes">getRelatedNodes</a></li><li><a href="#getparent">getParent</a></li><li><a href="#getsiblings">getSiblings</a></li><li><a href="#getchildren">getChildren</a></li><li><a href="#setchartscale">setChartScale</a></li><li><a href="#export">export</a></li><li><a href="#exportpng">exportPNG</a></li><li><a href="#exportpdf">exportPDF</a></li></ul></details></li><li><a href="#events">Events</a></li><li><details class="disclosure"><summary>Tips</summary><ul><li><a href="#tips" aria-label="Go to section: Tips">Go to section</a></li><li><a href="#how-do-i-hide-the-default-expandcollapse-arrows">How do I hide the default expand/collapse arrows?</a></li><li><a href="#why-cant-i-see-the-chart-after-panning">Why can’t I see the chart after panning?</a></li></ul></details></li></ul></details></li><li><a href="#browser-compatibility">Browser Compatibility</a></li></ul></nav>
+    </details>
+    <main id="content" tabindex="-1"><article><p><img src="./cover.jpg" alt="Angular OrgChart" class="cover"></p>
+<h1>Angular OrgChart <a href="https://github.com/dabeng/angular-orgchart/blob/master/projects/angular-orgchart/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a> <a href="https://www.npmjs.com/package/@dabeng/angular-orgchart"><img src="https://img.shields.io/npm/v/@dabeng/angular-orgchart" alt="npm version"></a></h1>
+<p><a href="./zh-cn/index.html">简体中文</a> | <a href="./zh-tw/index.html">繁體中文</a></p>
+<p>Angular 22 standalone library and interactive examples based on the MIT-licensed OrgChart v9.0.0 behavior. The interaction engine is part of this package, not an <code>orgchart</code> npm dependency. The public Angular API uses signal inputs, live <code>TemplateRef</code> views, outputs, and automatic teardown. This is a new major version, not a drop-in replacement for the Angular 8 NgModule API.</p>
+<p><strong>Other versions:</strong> <a href="https://github.com/dabeng/OrgChart">Vanilla TypeScript</a> · <a href="https://github.com/dabeng/orgchartjs">Vanilla JavaScript</a> · <a href="https://github.com/dabeng/webcomponents-orgchart">Web Components</a> · <a href="https://github.com/dabeng/vue-orgchart">Vue.js</a> · <a href="https://github.com/dabeng/react-orgchart">React</a></p>
+<h2 id="foreword">Foreword</h2>
+<p><a href="https://github.com/wesnolte/jOrgChart">jOrgChart</a> used nested tables to draw a hierarchy. <a href="https://github.com/dabeng/OrgChart">OrgChart</a> carried that idea forward with nested lists and native DOM rendering. The Angular component keeps that engine and provides Angular bindings for data, options and live node templates.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li>Render JSON trees, flat records, HTML lists or grouped family data.</li>
+<li>Expand and collapse branches, choose among four directions, and mix horizontal, vertical and compact layouts.</li>
+<li>Pan, zoom or navigate a large chart with the minimap.</li>
+<li>Edit or drag nodes, then save the current structure as nested data or flat records.</li>
+<li>Customize nodes with Angular templates and export charts to PNG or PDF.</li>
+</ul>
+<h2 id="whats-new-in-900">What's new in 9.0.0</h2>
+<p><strong>Multiple managers without duplicate cards.</strong> Bind a directed acyclic graph to <code>[data]</code>. An edge points from a manager to a report. IDs must be unique (including numeric/string equivalents); missing endpoints, duplicate edges and cycles are rejected. Records are copied. Parallel paths, multiple roots and disconnected nodes are supported.</p>
+<pre><code class="language-ts">import type { GraphData, ChartOptions } from '@dabeng/angular-orgchart';
+
+const data: GraphData = {
+  nodes: [{ id: 'eng', name: 'Engineering' }, { id: 'project', name: 'Project' }, { id: 'lin', name: 'Lin' }],
+  edges: [{ from: 'eng', to: 'lin' }, { from: 'project', to: 'lin', kind: 'delivery' }]
+};
+const options: ChartOptions = { edgeTypes: { delivery: { label: 'Delivery', lineStyle: 'dashed' } } };
+</code></pre>
+<p><code>dataFormat</code> defaults to <code>'auto'</code>; set <code>'tree'</code> or <code>'graph'</code> to disambiguate business fields. Graphs are top-down: no compact/vertical layout, reparenting or sibling sort. Click or focus a card to trace direct relationships, Escape to clear. Collapsing one manager only hides a report when no expanded path remains. <code>getParents(node)</code> returns <strong>all</strong> managers; <code>getParent(node)</code> is <code>null</code> for a shared report. Use <code>getGraph()</code> for a snapshot and <code>getEdges({ from, to, kind })</code> to filter (all keys optional). Tree snapshots cannot represent multiple parents. To change graph structure call <code>init({ data: nextGraph })</code>.</p>
+<p><strong>Edit without losing position.</strong> <code>updateNode(id, patch)</code> changes display or business fields, preserves the card and live Angular view, and emits <code>update.orgchart</code>. It returns the card, or <code>null</code> if not found. ID, layout and relationship fields cannot be patched. In a tree, <code>addSiblings(anchor, batch, 'before' | 'after')</code> inserts in input order. <code>sortableSiblings: true</code> enables same-manager edge drops; add <code>draggable: true</code> for center drops that change the manager. Existing <code>dropCriteria</code> and cancelable <code>nodedrop.orgchart</code> apply.</p>
+<p><strong>Keyboard and color.</strong> Controls appear on hover <strong>or focus</strong>, and support Enter/Space. Opt into <code>keyboardNavigation: true</code> in a tree for one card tab stop: ↑ manager, ↓ first visible report, ←/→ siblings, Enter/Space toggle reports. The stylesheet now uses green paper and white cards. Set <code>data-oc-theme="red"</code> or <code>"blue"</code> on <code>&lt;angular-orgchart&gt;</code> or an ancestor to switch palettes without rebuilding. Set it to <code>"green"</code> at the outer theme boundary for the default.</p>
+<p>Try <a href="./../#/multi-parent">multiple managers</a>, <a href="./../#/matrix-reporting">matrix reporting</a>, <a href="./../#/layered-layout">layered layout</a>, <a href="./../#/keyboard-navigation">keyboard navigation</a>, <a href="./../#/sort-siblings">drag sorting</a>, <a href="./../#/insert-siblings">sibling insertion</a> and <a href="./../#/update-node">in-place editing</a>. Application examples: <a href="./../#/joint-ventures">joint ventures</a>, <a href="./../#/global-reporting">global reporting</a>, <a href="./../#/service-coverage">service coverage</a>, <a href="./../#/reorg-timeline">reorganization timeline</a> and <a href="./../#/bicycle-parts">bicycle bill of materials</a>.</p>
+<h2 id="installation">Installation</h2>
+<p>In a project using <code>@angular/core</code> and <code>@angular/common</code> compatible with <code>^22.3.0</code>, install the package below. Import the standalone component directly; no <code>NgModule</code>, jQuery or additional stylesheet is required.</p>
+<pre><code class="language-sh">npm install @dabeng/angular-orgchart
+</code></pre>
+<h2 id="development">Development</h2>
+<p>From the repository root, use Node.js 24.15+ (24.x) or another version supported by the workspace manifest:</p>
+<pre><code class="language-sh">npm ci
+npm start
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm start</code></td>
+<td>Local Angular workbench at <code>http://localhost:4200/</code>; <code>/home.html</code> is the standalone Angular example.</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Publishable Angular Package Format library in <code>dist/angular-orgchart</code>, and production site in <code>dist/demo/browser</code>.</td>
+</tr>
+<tr>
+<td><code>npm test</code></td>
+<td>Original unit and DOM integration suites, plus Angular TestBed/Vitest component contracts.</td>
+</tr>
+<tr>
+<td><code>npm run test:pack</code></td>
+<td>Build and import the actual npm tarball without a browser.</td>
+</tr>
+<tr>
+<td><code>npm run test:examples</code></td>
+<td>Builds the public library, strictly template-checks all 58 standalone file sets in isolation and exercises representative interactions in Angular TestBed.</td>
+</tr>
+<tr>
+<td><code>npm run e2e</code></td>
+<td>Starts a local server, runs the Cypress browser suites, and stops the server.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The legacy imperative pages in <a href="https://github.com/dabeng/angular-orgchart/tree/master/test/fixtures">test fixtures</a> are used by the separate Cypress compatibility server; Pages ships the Angular workbench and <a href="https://github.com/dabeng/angular-orgchart/tree/master/demo/source">standalone sources</a>. To template-check the shipped sources and assets, build the library and demo site, then run <code>node test/standalone/check-sources.mjs --pages</code>.</p>
+<h2 id="demos"><a href="./../">Demos</a></h2>
+<p>Choose an example in the left sidebar. The right side shows the live Angular preview and copyable <strong>Standalone Angular usage</strong>. Expand <strong>Use this example in your app</strong> for required scripts, providers and assets. Links below open the selected Angular example directly.</p>
+<p>The illustrations below show the shared OrgChart layouts; use the linked Angular previews for live interactions.</p>
+<ul>
+<li><a href="./../#/10000-nodes">Render a chart with 10,000 nodes</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/10000-nodes.png" alt="Render a chart with 10,000 nodes"></p>
+<ul>
+<li>
+<p><a href="./../#/ul-datasource">Build a chart from an HTML list</a></p>
+</li>
+<li>
+<p><a href="./../#/local-datasource">Build a chart from local JSON</a></p>
+</li>
+<li>
+<p><a href="./../#/flat-datasource">Load flat records with <code>parent_id</code></a></p>
+</li>
+</ul>
+<p>Bind these rows to <code>[data]</code> directly; the engine resolves the parent references.</p>
+<ul>
+<li>
+<p><a href="./../#/pan-zoom">Pan and zoom the chart</a></p>
+</li>
+<li>
+<p><a href="./../#/bottom2top">Draw the chart from bottom to top</a></p>
+</li>
+<li>
+<p><a href="./../#/left2right">Draw the chart from left to right</a></p>
+</li>
+<li>
+<p><a href="./../#/right2left">Draw the chart from right to left</a></p>
+</li>
+<li>
+<p><a href="./../#/toggle-sibs-resp">Toggle left and right siblings independently</a></p>
+</li>
+<li>
+<p><a href="./../#/ajax-datasource">Fetch the entire hierarchy from a remote source</a></p>
+</li>
+<li>
+<p><a href="./../#/ondemand-loading-data">Load relatives on demand</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/ondemand-loading-data.gif" alt="Load relatives on demand"></p>
+<p>Fetch in the Angular application and pass the returned records to <code>ChartApi</code>. Expand/collapse does not fetch missing relations.</p>
+<ul>
+<li>
+<p><a href="./../#/option-createNode">Customize a node with <code>createNode</code></a></p>
+</li>
+<li>
+<p><a href="./../#/export-chart">Export the chart as PNG</a></p>
+</li>
+<li>
+<p><a href="./../#/export-chart-with-pictures">Export a chart containing portraits</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/export-chart-with-pictures.png" alt="Export a chart containing portraits"></p>
+<ul>
+<li><a href="./../#/export-chart-pdf">Export the chart as PDF</a></li>
+</ul>
+<p>Load html2canvas and jsPDF before downloading PDF.</p>
+<ul>
+<li><a href="./../#/integrate-map">Connect a chart to an OpenLayers map</a></li>
+</ul>
+<p>The map preview needs network access to OpenStreetMap.</p>
+<ul>
+<li>
+<p><a href="./../#/edit-chart">Add and remove nodes interactively</a></p>
+</li>
+<li>
+<p><a href="./../#/edit-hybrid-chart">Edit a chart with mixed horizontal and vertical branches</a></p>
+</li>
+<li>
+<p><a href="./../#/drag-drop">Change reporting lines by dragging nodes</a></p>
+</li>
+<li>
+<p><a href="./../#/get-hierarchy">Save the current hierarchy with <code>getHierarchy()</code></a></p>
+</li>
+<li>
+<p><a href="./../#/get-flat-datasource">Save the current hierarchy as flat records</a></p>
+</li>
+<li>
+<p><a href="./../#/color-coded">Color-code nodes by CSS class</a></p>
+</li>
+<li>
+<p><a href="./../#/vertical-level">Switch to vertical layout from a given level</a></p>
+</li>
+<li>
+<p><a href="./../#/default-collapsed">Collapse selected branches initially</a></p>
+</li>
+<li>
+<p><a href="./../#/expand-to-given-depth">Expand descendants to a given depth</a></p>
+</li>
+<li>
+<p><a href="./../#/reload-data">Refresh the chart with new data or options</a></p>
+</li>
+<li>
+<p><a href="./../#/custom-template">Render a custom node template</a></p>
+</li>
+</ul>
+<p>Use an Angular <code>TemplateRef</code> through <code>[nodeTemplate]</code> for live bindings.</p>
+<ul>
+<li><a href="./../#/level-offset">Place a node at a specific level</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/level-offset.png" alt="Place a node at a specific level"></p>
+<ul>
+<li><a href="./../#/nodes-of-different-widths">Use different widths for individual nodes</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/nodes-of-different-widths.png" alt="Use different widths for individual nodes"></p>
+<ul>
+<li>
+<p><a href="./../#/responsive-design">Adapt the chart to a narrow viewport</a></p>
+</li>
+<li>
+<p><a href="./../#/drag-drop-hybrid-chart">Drag nodes in a hybrid chart</a></p>
+</li>
+<li>
+<p><a href="./../#/data-prop-hybrid">Arrange only selected branches vertically</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/data-prop-hybrid.png" alt="Arrange only selected branches vertically"></p>
+<ul>
+<li>
+<p><a href="./../#/custom-icons">Replace built-in icons with Font Awesome</a></p>
+</li>
+<li>
+<p><a href="./../#/data-prop-compact">Pack a branch with many children into a compact layout</a></p>
+</li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/data-prop-compact.png" alt="Pack a branch with many children into a compact layout"></p>
+<ul>
+<li><a href="./../#/family-tree">Draw a family tree with spouse groups</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/family-tree.png" alt="Draw a family tree with spouse groups"></p>
+<ul>
+<li><a href="./../#/family-tree-with-flat-datasource">Build the same family tree from flat records</a></li>
+</ul>
+<p>Convert rows to household groups before binding them. <code>family_id</code> is not interpreted by the ordinary flat-row loader.</p>
+<ul>
+<li><a href="./../#/familytree-custom-properties">Add custom property tags to a family tree</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/familytree-custom-properties.png" alt="Add custom property tags to a family tree"></p>
+<ul>
+<li><a href="./../#/minimap">Navigate the chart with a minimap</a></li>
+</ul>
+<p><img src="https://dabeng.github.io/OrgChart/img/minimap.png" alt="Navigate the chart with a minimap"></p>
+<ul>
+<li>
+<p><a href="./../#/center-on-selected-node">Center the chart on the selected node</a></p>
+</li>
+<li>
+<p><a href="./../#/filter-node">Filter the chart by node name</a></p>
+</li>
+<li>
+<p><a href="./../#/report-path">Highlight a reporting path</a></p>
+</li>
+<li>
+<p><a href="./../#/get-related-nodes">Highlight parents, children or siblings</a></p>
+</li>
+<li>
+<p><a href="./../#/options-hybrid-navigation">Combine hybrid layout, depth, sibling toggles and navigation</a></p>
+</li>
+<li>
+<p><a href="./../#/options-compact-drag">Combine compact layout, drop rules, pan and zoom</a></p>
+</li>
+<li>
+<p><a href="./../#/options-horizontal-template">Combine horizontal layout, custom fields, templates and icons</a></p>
+</li>
+<li>
+<p><a href="./../#/options-export-navigation">Combine bottom-to-top layout, navigation and PDF export</a></p>
+</li>
+</ul>
+<h3 id="how-to-start-up-demos-locally">How to start up demos locally</h3>
+<p>Run <code>npm start</code> and open <a href="http://localhost:4200/">localhost:4200</a>.</p>
+<h3 id="expandcollapse-regression-tests">Expand/collapse regression tests</h3>
+<p>Run the Cypress spec below to check expand/collapse on desktop and narrow screens, including keyboard controls and transition frames.</p>
+<pre><code class="language-sh">npm run e2e -- --spec test/cypress/e2e/demo-collapse.cy.js
+</code></pre>
+<h3 id="family-tree-regression-tests">Family tree regression tests</h3>
+<p>Run the Cypress spec below to check spouse groups, ancestor and descendant visibility, and restoration after repeated toggles.</p>
+<pre><code class="language-sh">npm run e2e -- --spec test/cypress/e2e/family-tree.cy.js
+</code></pre>
+<h2 id="usage">Usage</h2>
+<h3 id="instantiation-statement">Instantiation Statement</h3>
+<pre><code class="language-ts">import { Component, viewChild } from '@angular/core';
+import { OrgChartComponent, type ChartOptions } from '@dabeng/angular-orgchart';
+
+@Component({
+	selector: 'team-chart', imports: [OrgChartComponent],
+	template: `&lt;angular-orgchart [data]="team" [options]="options" /&gt;`
+})
+export class TeamChart {
+	readonly team = { id: 'ops', name: 'Operations', children: [{ id: 'lead', name: 'Alex', role: 'Lead' }] };
+	readonly options: ChartOptions = { nodeContent: 'role', zoom: true, minimap: true };
+	readonly chart = viewChild(OrgChartComponent);
+	snapshot() { return this.chart()?.api()?.getHierarchy(true); }
+}
+</code></pre>
+<h3 id="angular-bindings">Angular bindings</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Binding</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[data]</code></td>
+<td>A <code>ChartSource</code>; takes precedence over <code>options.data</code>. Pass a new reference to load new data. Chart edits do not mutate your input records.</td>
+</tr>
+<tr>
+<td><code>[options]</code></td>
+<td>A <code>ChartOptions</code> patch. Replace the object and set explicit values (e.g. <code>zoom: false</code>); omitting a previous key does not reset it.</td>
+</tr>
+<tr>
+<td><code>[nodeTemplate]</code></td>
+<td>An Angular <code>TemplateRef&lt;NodeContext&gt;</code>; <code>let-node</code> receives the <code>ChartNode</code>. Bindings stay live. Takes precedence over <code>options.nodeTemplate</code>.</td>
+</tr>
+<tr>
+<td><code>(ready)</code></td>
+<td>Emits the <code>ChartApi</code> after the browser view initializes. <code>api()</code> on a component reference returns the same instance, or <code>null</code> before initialization.</td>
+</tr>
+<tr>
+<td><code>(nodeClick)</code></td>
+<td>Emits the clicked node's data, not a <code>MouseEvent</code> or DOM element.</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-html">&lt;ng-template #person let-node&gt;&lt;strong&gt;{{ node.name }}&lt;/strong&gt;&lt;/ng-template&gt;
+&lt;angular-orgchart [data]="team" [nodeTemplate]="person" /&gt;
+</code></pre>
+<p>The host stays empty during server rendering. Angular destroys the engine, listeners and embedded views when the component is removed. Prefer Angular templates for application data; the string-returning <code>options.nodeTemplate</code> inserts <strong>trusted HTML only</strong>.</p>
+<p>The package exports <code>OrgChartComponent</code>, <code>NodeContext</code>, <code>ChartNode</code>, <code>ChartSource</code>, <code>ChartOptions</code>, <code>ChartApi</code>, <code>GraphData</code>, <code>GraphEdge</code>, <code>EdgeType</code>, <code>NodeId</code>, <code>NodePatch</code>, <code>SiblingPosition</code>, <code>Relation</code> and <code>Side</code>. <code>NodeContext</code> exposes the current node as <code>$implicit</code>. <code>(ready)</code> is a component output, not a notification on every rebuild; use <code>initCompleted</code> or <code>init.orgchart</code> for rebuilds. If both <code>[data]</code> and <code>[options]</code> are bound, keep changes to the datasource in <code>[data]</code>.</p>
+<h3 id="structure-of-datasource">Structure of Datasource</h3>
+<p><code>ChartNode</code> is a record with application-defined fields. Put layout flags on the <strong>node</strong>; put the field <em>names</em> used to read labels and IDs in <strong>options</strong>. <code>ChartSource</code> accepts five shapes:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Shape and interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nested tree</td>
+<td>One root object. Its <code>children</code> array holds its direct reports; omit it at leaves. See <code>team</code> above.</td>
+</tr>
+<tr>
+<td>Flat rows</td>
+<td>An array of records with <code>parent_id</code>; the root omits this field or sets it to <code>null</code>. Order is arbitrary; siblings retain input order. For example, <code>[{ id: 2, parent_id: 0, name: 'Alex' }, { id: 0, name: 'Ops' }]</code> has root <code>0</code>.</td>
+</tr>
+<tr>
+<td>Grouped family</td>
+<td>An array of groups, each containing one or more people. Put descendant groups in the appropriate member's <code>children</code>, e.g. <code>[[{ id: 'a', name: 'Alex' }, { id: 'b', name: 'Sam', children: [[{ id: 'c', name: 'Lee' }]] }]]</code>. <a href="./../#/family-tree">Family example</a>.</td>
+</tr>
+<tr>
+<td>HTML list</td>
+<td>Pass a browser <code>HTMLUListElement</code>, not an HTML string or selector. The first root <code>li</code> supplies the label and <code>data-*</code> fields; nested <code>ul</code> elements supply children. <a href="./../#/ul-datasource">List example</a>.</td>
+</tr>
+<tr>
+<td>Directed acyclic graph</td>
+<td><code>{ nodes, edges }</code>, with <code>from</code> and <code>to</code> IDs on each edge. Shared reports are rendered once.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="flat-arrays-with-parent_id">Flat Arrays with parent_id</h4>
+<p>Bind these rows to <code>[data]</code> directly; the engine resolves the parent references:</p>
+<pre><code class="language-ts">readonly rows = [
+  { id: 2, parent_id: 0, name: 'Support' },
+  { id: 0, parent_id: null, name: 'Operations' }
+];
+</code></pre>
+<pre><code class="language-html">&lt;angular-orgchart [data]="rows" /&gt;
+</code></pre>
+<p>Nonempty flat input must have exactly one root. The <code>nodeId</code> field must contain a nonempty string or finite number. <code>0</code> is valid; <code>1</code> and <code>'1'</code> identify the same node. Missing or duplicate IDs, missing parents, multiple roots and cycles are errors. An empty array renders no nodes.</p>
+<h3 id="data-props">Data Props</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Node field</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code>, <code>name</code>, custom fields</td>
+<td>By default <code>id</code> identifies the DOM node and <code>name</code> supplies the title. Give <strong>every</strong> node a unique ID to export its hierarchy. Fields such as <code>role</code> are available in templates and callbacks.</td>
+</tr>
+<tr>
+<td><code>collapsed</code>, <code>className</code></td>
+<td><code>collapsed: true</code> initially hides this node's children. <code>className</code> adds CSS classes to this node, not to the whole chart.</td>
+</tr>
+<tr>
+<td><code>hybrid</code>, <code>compact</code></td>
+<td><code>hybrid: true</code> lays out descendants vertically; <code>compact: true</code> packs a branch into a compact group. Vertical layout takes precedence.</td>
+</tr>
+<tr>
+<td><code>outsider</code></td>
+<td>Marks an outside member in a family group; grouping and descendants still come from the array structure.</td>
+</tr>
+<tr>
+<td><code>children</code></td>
+<td>Direct children in a tree, or descendant groups under the corresponding person in a family source.</td>
+</tr>
+<tr>
+<td><code>parent_id</code></td>
+<td>Only for flat rows; points to a parent by the configured <code>nodeId</code>. Use <code>null</code> or omit it for the root.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="options">Options</h3>
+<p>Pass a <code>ChartOptions</code> object to <code>[options]</code> or <code>api.setOptions()</code>. A dash means no value is configured by default. See the <a href="https://github.com/dabeng/angular-orgchart/blob/master/projects/angular-orgchart/src/lib/chart-api.ts">TypeScript signatures</a> for callback types.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data</code></td>
+<td><code>ChartSource</code></td>
+<td>—</td>
+<td>A <code>ChartSource</code>. Use this or the higher-priority <code>[data]</code> input.</td>
+</tr>
+<tr>
+<td><code>dataFormat</code><br><code>edgeTypes</code></td>
+<td><code>'auto' | 'tree' | 'graph'</code><br><code>Record&lt;string, EdgeType&gt;</code></td>
+<td><code>'auto'</code><br>—</td>
+<td>Select tree/graph detection; declare typed edge labels and solid/dashed lines.</td>
+</tr>
+<tr>
+<td><code>sortableSiblings</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Enable ordered edge drops within a sibling list; independent of reparenting.</td>
+</tr>
+<tr>
+<td><code>keyboardNavigation</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Use one tree card tab stop with arrow navigation.</td>
+</tr>
+<tr>
+<td><code>nodeTitle</code><br><code>nodeContent</code><br><code>nodeId</code></td>
+<td><code>string</code><br><code>string</code><br><code>string</code></td>
+<td><code>'name'</code><br>—<br><code>'id'</code></td>
+<td>Field names, not literal labels. Set <code>nodeContent: 'role'</code> for a second line. The default renderer treats both labels as text.</td>
+</tr>
+<tr>
+<td><code>nodeTemplate</code><br><code>createNode</code></td>
+<td><code>(data: ChartNode) =&gt; string</code><br><code>(node: HTMLElement, data: ChartNode) =&gt; void</code></td>
+<td>—<br>—</td>
+<td><code>nodeTemplate(data)</code> returns trusted HTML; it does not compile Angular bindings. <code>createNode(element, data)</code> runs per rendered node, after Angular template content is attached when used. Do not expect hover controls to exist yet.</td>
+</tr>
+<tr>
+<td><code>initCompleted</code></td>
+<td><code>(chart: HTMLElement) =&gt; void</code></td>
+<td>—</td>
+<td><code>(chart: HTMLElement) =&gt; void</code> after the rendered chart is attached; unlike <code>(ready)</code>, it receives the DOM element, not the API.</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td><code>'t2b' | 'b2t' | 'l2r' | 'r2l'</code></td>
+<td><code>'t2b'</code></td>
+<td>Top to bottom; alternatives: <code>'b2t'</code> bottom to top, <code>'l2r'</code> left to right, <code>'r2l'</code> right to left. Other values throw <code>RangeError</code>.</td>
+</tr>
+<tr>
+<td><code>visibleLevel</code></td>
+<td><code>boolean | number</code></td>
+<td><code>999</code></td>
+<td>Initially expanded depth, root = level 1. <code>true</code> restores 999, <code>false</code> shows only level 1, <code>0</code> hides all nodes. Other numeric values must be nonnegative integers.</td>
+</tr>
+<tr>
+<td><code>verticalLevel</code><br><code>compact</code></td>
+<td><code>number</code><br><code>boolean | ((data: ChartNode) =&gt; boolean)</code></td>
+<td>—<br>—</td>
+<td>Start vertical layout at a level (e.g. <code>3</code>); use <code>compact: true</code> for all branches or <code>(data) =&gt; boolean</code> to select branches. Node-level compact flags still apply.</td>
+</tr>
+<tr>
+<td><code>toggleSiblingsResp</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>When enabled, left and right controls toggle siblings on their own side independently.</td>
+</tr>
+<tr>
+<td><code>pan</code><br><code>zoom</code><br><code>minimap</code></td>
+<td><code>boolean</code><br><code>boolean</code><br><code>boolean</code></td>
+<td><code>false</code><br><code>false</code><br><code>false</code></td>
+<td>Drag the background to pan; use the wheel or pinch to zoom. Drag the minimap viewport to navigate. Its wheel works even if main-chart zoom is off.</td>
+</tr>
+<tr>
+<td><code>zoomoutLimit</code><br><code>zoominLimit</code></td>
+<td><code>number</code><br><code>number</code></td>
+<td><code>0.5</code><br><code>7</code></td>
+<td>Inclusive min/max scale. Both must be positive and finite, minimum ≤ maximum, otherwise <code>RangeError</code>.</td>
+</tr>
+<tr>
+<td><code>draggable</code><br><code>drag</code><br><code>dropCriteria</code></td>
+<td><code>boolean</code><br><code>boolean</code><br><code>(draggedNode: HTMLElement, dragZone: HTMLElement | null, dropZone: HTMLElement) =&gt; boolean</code></td>
+<td><code>false</code><br><code>false</code><br>—</td>
+<td>Enable node reparenting. <code>drag</code> is an alias; <code>draggable</code> wins in the same patch. <code>dropCriteria(draggedNode, oldParent, candidate)</code> receives DOM elements (<code>oldParent</code> may be <code>null</code>); return <code>false</code> to exclude a target.</td>
+</tr>
+<tr>
+<td><code>chartClass</code><br><code>icons</code></td>
+<td><code>string</code><br><code>Partial&lt;Record&lt;Icon, string&gt;&gt;</code></td>
+<td><code>''</code><br><code>oci</code></td>
+<td>Add classes to <code>.orgchart</code>; override individual icon class names without replacing the rest. Keys: <code>theme</code>, <code>parentNode</code>, <code>expandToUp</code>, <code>collapseToDown</code>, <code>collapseToLeft</code>, <code>expandToRight</code>, <code>backToCompact</code>, <code>backToLoose</code>, <code>collapsed</code>, <code>expanded</code>, <code>spinner</code>.</td>
+</tr>
+<tr>
+<td><code>exportButton</code><br><code>exportButtonName</code></td>
+<td><code>boolean</code><br><code>string</code></td>
+<td><code>false</code><br><code>'Export'</code></td>
+<td>Show the built-in download button next to the chart; change its label. An application button can call <code>api.export()</code> instead.</td>
+</tr>
+<tr>
+<td><code>exportFilename</code><br><code>exportFileextension</code><br><code>exportScale</code></td>
+<td><code>string</code><br><code>Extension</code><br><code>number</code></td>
+<td><code>'OrgChart'</code><br><code>'png'</code><br><code>2</code></td>
+<td>Base filename, <code>'png'</code> or <code>'pdf'</code>, and canvas resolution multiplier. Nonpositive scale falls back to <code>1</code>; increasing scale adds detail without enlarging the logical PDF page.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="methods">Methods</h3>
+<p>Get the <code>ChartApi</code> from <code>(ready)</code> or <code>chart().api()</code> as in the example. <code>chartContainer</code> is the host, <code>chart</code> the rendered <code>.orgchart</code> (nullable), and <code>options</code> the current read-only settings. Methods taking <code>node</code> expect a <strong>rendered <code>.node</code> HTMLElement</strong>, not a record, ID or selector. Here is an edit followed by a snapshot suitable for persistence:</p>
+<pre><code class="language-ts">import type { ChartApi } from '@dabeng/angular-orgchart';
+
+function addAnalyst(api: ChartApi) {
+	const parent = api.chart?.querySelector&lt;HTMLElement&gt;('#ops');
+	if (!parent) return;
+	api.addChildren(parent, [{ id: 'analyst', name: 'Morgan' }]);
+	const rows = api.getFlatDatasource();
+	if (typeof rows === 'string') throw new Error(rows);
+	return rows;
+}
+</code></pre>
+<h4 id="data-and-lifecycle-contracts">Data and lifecycle contracts</h4>
+<p>The engine edits its own records, not your input. After branch rebuilds, reacquire affected node elements. For on-demand loading, fetch records in your application and then call <code>addChildren</code> or <code>addAncestors</code>; a hidden relation does not imply a server request.</p>
+<p>For programmatic edits, use the methods in the table rather than moving DOM elements. To add peers to an ordinary root using the typed API, first call <code>addParent</code> and then call <code>addSiblings</code> with the now non-root node. The public <code>ChartApi</code> does not expose <code>moveNode()</code> or <code>expandToDepth()</code>; use drag-and-drop to reparent interactively, or supply a new datasource. Use <code>visibleLevel</code> to configure initial depth.</p>
+<h4 id="api-reference">API reference</h4>
+<p>The signatures below use <code>ChartApi</code> types. Pass rendered <code>.node</code> elements for node parameters; a mutation may replace nodes in the affected branch.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Parameters, return value and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getParents(node)</code></td>
+<td>All parents of a card (tree or graph).</td>
+</tr>
+<tr>
+<td><code>getGraph()</code>, <code>getEdges(filter?)</code></td>
+<td>Graph snapshot and optionally filtered edges. Tree-only snapshots cannot represent shared reports.</td>
+</tr>
+<tr>
+<td><code>updateNode(id, patch)</code></td>
+<td>Update business fields in place. Returns the card or <code>null</code>; structural fields are rejected.</td>
+</tr>
+<tr>
+<td><code>addSiblings(anchor, batch, position)</code></td>
+<td>Insert a batch adjacent to the anchor without changing its parent. <code>position: 'before' | 'after'</code>.</td>
+</tr>
+<tr>
+<td><a href="#init"><code>init(options?)</code></a>, <a href="#destroy"><code>destroy()</code></a></td>
+<td>Rebuild with partial options, or tear down listeners, observers, generated controls and chart. Both return the API. <code>destroy()</code> is repeatable and sets <code>chart</code> to <code>null</code>; Angular normally handles it.</td>
+</tr>
+<tr>
+<td><a href="#setoptions"><code>setOptions(patch)</code></a>, <a href="#setoptions"><code>setOptions(key, value)</code></a></td>
+<td>Return the API. Pan, zoom, minimap, zoom limits and export filename/extension/scale update in place. Data, layout and renderer options rebuild; reacquire DOM nodes afterward.</td>
+</tr>
+<tr>
+<td><a href="#attachminimap"><code>attachMinimap()</code></a>, <a href="#detachminimap"><code>detachMinimap()</code></a>, <a href="#updateminimap"><code>updateMinimap(forceRefresh?)</code></a></td>
+<td>Create/remove the overlay or synchronously refresh its viewport; pass <code>true</code> to redraw the preview nodes too. Normally use <code>setOptions('minimap', true)</code> to keep the setting in sync. Return <code>void</code>.</td>
+</tr>
+<tr>
+<td><a href="#setchartscale"><code>setChartScale(chart, multiplier, anchor?)</code></a></td>
+<td>Pass the rendered chart and a positive <strong>relative</strong> multiplier: <code>1.2</code> enlarges the current scale by 20%, within the limits. Optional <code>{ x, y }</code> in viewport coordinates stays fixed; defaults to the container center. Returns <code>void</code>.</td>
+</tr>
+<tr>
+<td><a href="#addparent"><code>addParent(currentRoot, data)</code></a></td>
+<td>Wrap the rendered root with one new parent record.</td>
+</tr>
+<tr>
+<td><a href="#addancestors"><code>addAncestors(data, parentId)</code></a></td>
+<td>Supply an ancestor tree and the ID <strong>in that new tree</strong> under which the existing root belongs.</td>
+</tr>
+<tr>
+<td><a href="#addchildren"><code>addChildren(node, data)</code></a>, <a href="#adddescendants"><code>addDescendants(data, parent)</code></a></td>
+<td>Append child records (which may have descendants) or grouped family arrays to a rendered parent. Note the reversed argument order.</td>
+</tr>
+<tr>
+<td><a href="#addsiblings"><code>addSiblings(node, data)</code></a></td>
+<td>Add an array of peers at the rendered node's level.</td>
+</tr>
+<tr>
+<td><a href="#removenodes"><code>removeNodes(node)</code></a></td>
+<td>Remove this node and its whole subtree; removing a tree root tears down its chart.</td>
+</tr>
+<tr>
+<td><a href="#gethierarchy"><code>getHierarchy(includeNodeData?)</code></a></td>
+<td>By default returns IDs and children; pass <code>true</code> for node fields too. Family sources retain grouped arrays. A missing chart, empty chart or node without an ID returns an <strong>error string</strong>.</td>
+</tr>
+<tr>
+<td><a href="#getflatdatasource"><code>getFlatDatasource()</code></a></td>
+<td>A depth-first snapshot including hidden nodes; <code>parent_id</code> reflects the current parent, or <code>null</code> at roots. Same error strings as above. Family <code>family_id</code> values are generated per snapshot; use the <a href="./../#/family-tree-with-flat-datasource">family converter</a> to restore groups.</td>
+</tr>
+<tr>
+<td><a href="#getparent"><code>getParent(node)</code></a>, <a href="#getchildren"><code>getChildren(node)</code></a>, <a href="#getsiblings"><code>getSiblings(node)</code></a></td>
+<td>Direct relatives as DOM elements: one element or <code>null</code> for parent; arrays (possibly empty) for children and siblings.</td>
+</tr>
+<tr>
+<td><a href="#getrelatednodes"><code>getRelatedNodes(node, relation)</code></a>, <a href="#getnodestate"><code>getNodeState(node, relation)</code></a></td>
+<td>Use <code>'parent'</code>, <code>'children'</code> or <code>'siblings'</code>. The first returns the corresponding element(s), even if hidden. The second returns <code>{ exist, visible }</code> for <strong>loaded</strong> relatives; <code>visible</code> is chart state, not whether the node is on screen.</td>
+</tr>
+<tr>
+<td><a href="#hideparent"><code>hideParent(node)</code></a>, <a href="#showparent"><code>showParent(node)</code></a>, <a href="#hidechildren"><code>hideChildren(node)</code></a>, <a href="#showchildren"><code>showChildren(node)</code></a></td>
+<td>Collapse or reveal the related branch without removing its data. Return <code>void</code>.</td>
+</tr>
+<tr>
+<td><a href="#hidesiblings"><code>hideSiblings(node, side?)</code></a>, <a href="#showsiblings"><code>showSiblings(node, side?)</code></a></td>
+<td>Act on both sides or pass <code>'left'</code> or <code>'right'</code> for one side. Return <code>void</code>.</td>
+</tr>
+<tr>
+<td><a href="#export"><code>export(filename?, extension?)</code></a></td>
+<td>Uses the option defaults. Returns <code>false</code> if busy or no chart is available; otherwise a promise that resolves to the rendered <code>HTMLCanvasElement</code> after download. Errors reject the promise and emit <code>export-error.orgchart</code>; handle them in the caller.</td>
+</tr>
+<tr>
+<td><a href="#exportpng"><code>exportPNG(canvas, filename)</code></a>, <a href="#exportpdf"><code>exportPDF(canvas, filename, exportScale?)</code></a></td>
+<td>Download a canvas you already have. The filename excludes the extension. PDF scale defaults to <code>1</code> and accounts for canvas resolution when sizing the page. Return <code>void</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="init">init</h4>
+<pre><code class="language-ts">init(options?: ChartOptions): this
+</code></pre>
+<p>Rebuilds with the options patch and returns the API. Set <code>data</code> to replace the source; in a bound component, change the <code>[data]</code> reference instead so Angular and the chart agree.</p>
+<pre><code class="language-ts">api.init({ data: { id: 'ops', name: 'Operations' } });
+</code></pre>
+<h4 id="destroy">destroy</h4>
+<pre><code class="language-ts">destroy(): this
+</code></pre>
+<p>Releases the chart and sets <code>chart</code> to <code>null</code>. Returns the API; repeated calls are safe. Angular normally calls this when the component is destroyed.</p>
+<h4 id="setoptions">setOptions</h4>
+<pre><code class="language-ts">setOptions(options: ChartOptions): this
+setOptions&lt;Key extends keyof ChartOptions&gt;(key: Key, value: ChartOptions[Key]): this
+</code></pre>
+<p>Return the API. Pan, zoom, minimap, zoom limits and export filename/extension/scale update in place. Data, layout and renderer options rebuild; reacquire DOM nodes afterward.</p>
+<pre><code class="language-ts">api.setOptions({ pan: true, zoom: true });
+api.setOptions('minimap', true);
+</code></pre>
+<h4 id="attachminimap">attachMinimap</h4>
+<pre><code class="language-ts">attachMinimap(): void
+</code></pre>
+<p>Creates the minimap for the current chart. Returns <code>void</code>. Use <code>setOptions('minimap', true)</code> instead when the enabled state must persist.</p>
+<h4 id="detachminimap">detachMinimap</h4>
+<pre><code class="language-ts">detachMinimap(): void
+</code></pre>
+<p>Removes the minimap overlay. Returns <code>void</code>. To update the option and the overlay together, use <code>setOptions('minimap', false)</code>.</p>
+<h4 id="updateminimap">updateMinimap</h4>
+<pre><code class="language-ts">updateMinimap(forceRefresh?: boolean): void
+</code></pre>
+<p>Synchronously refreshes the viewport. Pass <code>true</code> to redraw preview nodes too. Returns <code>void</code>.</p>
+<h4 id="addancestors">addAncestors</h4>
+<pre><code class="language-ts">addAncestors(data: ChartNode, parentId: string | number): void
+</code></pre>
+<p>Supply an ancestor tree and the ID <strong>in that new tree</strong> under which the existing root belongs.</p>
+<pre><code class="language-ts">api.addAncestors({ id: 'company', name: 'Company' }, 'company');
+</code></pre>
+<h4 id="adddescendants">addDescendants</h4>
+<pre><code class="language-ts">addDescendants(data: ChartNode[] | ChartNode[][], parent: HTMLElement): void
+</code></pre>
+<p>Append child records (which may have descendants) or grouped family arrays to a rendered parent. Note the reversed argument order.</p>
+<h4 id="addparent">addParent</h4>
+<pre><code class="language-ts">addParent(currentRoot: HTMLElement, data: ChartNode): void
+</code></pre>
+<p>Wrap the rendered root with one new parent record.</p>
+<h4 id="addsiblings">addSiblings</h4>
+<pre><code class="language-ts">addSiblings(node: HTMLElement, data: ChartNode[] | ChartNode[][]): void
+</code></pre>
+<p>Add an array of peers at the rendered node's level.</p>
+<h4 id="addchildren">addChildren</h4>
+<pre><code class="language-ts">addChildren(node: HTMLElement, data: ChartNode[] | ChartNode[][]): void
+</code></pre>
+<p>Append child records (which may have descendants) or grouped family arrays to a rendered parent. Note the reversed argument order.</p>
+<h4 id="removenodes">removeNodes</h4>
+<pre><code class="language-ts">removeNodes(node: HTMLElement): void
+</code></pre>
+<p>Remove this node and its whole subtree; removing a tree root tears down its chart.</p>
+<h4 id="gethierarchy">getHierarchy</h4>
+<pre><code class="language-ts">getHierarchy(includeNodeData?: boolean): ChartNode | ChartNode[][] | string
+</code></pre>
+<p>By default returns IDs and children; pass <code>true</code> for node fields too. Family sources retain grouped arrays. A missing chart, empty chart or node without an ID returns an <strong>error string</strong>.</p>
+<pre><code class="language-ts">const tree = api.getHierarchy(true);
+if (typeof tree === 'string') throw new Error(tree);
+</code></pre>
+<h4 id="getflatdatasource">getFlatDatasource</h4>
+<pre><code class="language-ts">getFlatDatasource(): ChartNode[] | string
+</code></pre>
+<p>A depth-first snapshot including hidden nodes; <code>parent_id</code> reflects the current parent, or <code>null</code> at roots. Same error strings as above. Family <code>family_id</code> values are generated per snapshot; use the <a href="./../#/family-tree-with-flat-datasource">family converter</a> to restore groups.</p>
+<h4 id="hideparent">hideParent</h4>
+<pre><code class="language-ts">hideParent(node: HTMLElement): void
+</code></pre>
+<p>Hides the parent branch above the given node without removing records. Returns <code>void</code>.</p>
+<h4 id="showparent">showParent</h4>
+<pre><code class="language-ts">showParent(node: HTMLElement): void
+</code></pre>
+<p>Reveals the immediate parent of the given node. Returns <code>void</code>.</p>
+<h4 id="hidechildren">hideChildren</h4>
+<pre><code class="language-ts">hideChildren(node: HTMLElement): void
+</code></pre>
+<p>Collapses descendants of the given node without removing their records. Returns <code>void</code>.</p>
+<h4 id="showchildren">showChildren</h4>
+<pre><code class="language-ts">showChildren(node: HTMLElement): void
+</code></pre>
+<p>Reveals the next child level of the given node. Returns <code>void</code>.</p>
+<h4 id="hidesiblings">hideSiblings</h4>
+<pre><code class="language-ts">hideSiblings(node: HTMLElement, direction?: Side): void
+</code></pre>
+<p>Act on both sides or pass <code>'left'</code> or <code>'right'</code> for one side. Return <code>void</code>.</p>
+<h4 id="showsiblings">showSiblings</h4>
+<pre><code class="language-ts">showSiblings(node: HTMLElement, direction?: Side): void
+</code></pre>
+<p>Act on both sides or pass <code>'left'</code> or <code>'right'</code> for one side. Return <code>void</code>.</p>
+<h4 id="getnodestate">getNodeState</h4>
+<pre><code class="language-ts">getNodeState(node: HTMLElement, relation: Relation): { exist: boolean; visible: boolean }
+</code></pre>
+<p>Pass a rendered node and a relation (<code>parent</code>, <code>children</code> or <code>siblings</code>). Returns <code>{ exist, visible }</code> for loaded nodes. Visibility is chart state, not whether a node is in the viewport.</p>
+<pre><code class="language-ts">const root = api.chart?.querySelector&lt;HTMLElement&gt;('.node');
+if (root &amp;&amp; api.getNodeState(root, 'children').exist) api.showChildren(root);
+</code></pre>
+<h4 id="getrelatednodes">getRelatedNodes</h4>
+<pre><code class="language-ts">getRelatedNodes(node: HTMLElement, relation: 'parent'): HTMLElement | null
+getRelatedNodes(node: HTMLElement, relation: 'siblings' | 'children'): HTMLElement[]
+</code></pre>
+<p>For <code>parent</code>, returns one element or <code>null</code>; for <code>children</code> and <code>siblings</code>, returns an array. A hidden relation can still be returned.</p>
+<h4 id="getparent">getParent</h4>
+<pre><code class="language-ts">getParent(node: HTMLElement): HTMLElement | null
+</code></pre>
+<p>Returns the direct parent <code>.node</code>, or <code>null</code> at a root.</p>
+<h4 id="getsiblings">getSiblings</h4>
+<pre><code class="language-ts">getSiblings(node: HTMLElement): HTMLElement[]
+</code></pre>
+<p>Returns an array of other <code>.node</code> elements with the same parent; it may be empty.</p>
+<h4 id="getchildren">getChildren</h4>
+<pre><code class="language-ts">getChildren(node: HTMLElement): HTMLElement[]
+</code></pre>
+<p>Returns an array of direct child <code>.node</code> elements, including hidden elements. A leaf returns an empty array.</p>
+<h4 id="setchartscale">setChartScale</h4>
+<pre><code class="language-ts">setChartScale(chart: HTMLElement, multiplier: number, anchor?: { x: number; y: number }): void
+</code></pre>
+<p>Pass the rendered chart and a positive <strong>relative</strong> multiplier: <code>1.2</code> enlarges the current scale by 20%, within the limits. Optional <code>{ x, y }</code> in viewport coordinates stays fixed; defaults to the container center. Returns <code>void</code>.</p>
+<pre><code class="language-ts">if (api.chart) api.setChartScale(api.chart, 1.2);
+</code></pre>
+<h4 id="export">export</h4>
+<pre><code class="language-ts">export(filename?: string, extension?: Extension): Promise&lt;HTMLCanvasElement&gt; | false
+</code></pre>
+<p>Uses the option defaults. Returns <code>false</code> if busy or no chart is available; otherwise a promise that resolves to the rendered <code>HTMLCanvasElement</code> after download. Errors reject the promise and emit <code>export-error.orgchart</code>; handle them in the caller.</p>
+<p>Load the browser bundle providing <code>window.html2canvas</code> before exporting; PDF additionally needs <code>window.jspdf.jsPDF</code> or <code>window.jsPDF</code>. These are optional for chart rendering. See the <a href="./../#/export-chart-pdf">PDF demo</a> for script order.</p>
+<pre><code class="language-ts">const result = api.export('team', 'pdf');
+if (result !== false) await result;
+</code></pre>
+<h4 id="exportpng">exportPNG</h4>
+<pre><code class="language-ts">exportPNG(canvas: HTMLCanvasElement, filename: string): void
+</code></pre>
+<p>Downloads an existing canvas as PNG. Pass a base filename without the extension. Returns <code>void</code>.</p>
+<h4 id="exportpdf">exportPDF</h4>
+<pre><code class="language-ts">exportPDF(canvas: HTMLCanvasElement, filename: string, exportScale?: number): void
+</code></pre>
+<p>Downloads an existing canvas as PDF. Pass a base filename without extension and, optionally, its render scale (default <code>1</code>) to preserve logical page dimensions. Returns <code>void</code>.</p>
+<h3 id="events">Events</h3>
+<p>Angular outputs are listed under <a href="#angular-bindings">Angular bindings</a>. For native bubbling events, use <code>api.chartContainer.addEventListener(...)</code>. Listening on the host survives internal chart replacements. Use the full event name, including <code>.orgchart</code>, and remove application-owned listeners when your view is destroyed.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>DOM event</th>
+<th>When and what to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init.orgchart</code></td>
+<td>After a chart is rendered; <code>event.target</code> is the chart element.</td>
+</tr>
+<tr>
+<td><code>show-children.orgchart</code>, <code>hide-children.orgchart</code></td>
+<td>Emitted by the node's edge controls. Substitute <code>parent</code> or <code>siblings</code> for <code>children</code> to observe those controls.</td>
+</tr>
+<tr>
+<td><code>nodedrop.orgchart</code></td>
+<td><strong>Before</strong> moving a node: <code>event.detail</code> contains <code>draggedNode</code>, <code>dragZone</code> (old parent) and <code>dropZone</code> (new parent). Call <code>event.preventDefault()</code> to veto the move.</td>
+</tr>
+<tr>
+<td><code>otherdropped.orgchart</code></td>
+<td>An external item was dropped; read <code>detail.draggedItem</code> and <code>detail.dropZone</code>.</td>
+</tr>
+<tr>
+<td><code>export-error.orgchart</code></td>
+<td>Rendering or download failed; the underlying exception is <code>detail.error</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <code>(ready)</code> to obtain the host and subscribe to native events. The engine dispatches <code>init.orgchart</code> asynchronously after inserting the chart. Use <code>(nodeClick)</code> for plain node selection instead of relying on internal DOM fields.</p>
+<p>For example, bind <code>(ready)="listenForDrops($event)"</code> and scope your listener to the Angular view:</p>
+<pre><code class="language-ts">import { DestroyRef, inject } from '@angular/core';
+import type { ChartApi } from '@dabeng/angular-orgchart';
+
+// Members of the component that hosts &lt;angular-orgchart&gt;:
+private readonly destroyRef = inject(DestroyRef);
+
+listenForDrops(api: ChartApi) {
+	const listeners = new AbortController();
+	api.chartContainer.addEventListener('nodedrop.orgchart', (event) =&gt; {
+		if (event instanceof CustomEvent &amp;&amp; event.detail.dropZone.id === 'restricted') {
+			event.preventDefault();
+		}
+	}, { signal: listeners.signal });
+	this.destroyRef.onDestroy(() =&gt; listeners.abort());
+}
+</code></pre>
+<h3 id="tips">Tips</h3>
+<p>For styling, set CSS variables on <code>.orgchart</code> in the application's global stylesheet: <code>--oc-node-width</code>, <code>--oc-row-height</code>, <code>--oc-line-color</code>, <code>--oc-hover-color</code>, <code>--oc-control-color</code>, <code>--oc-control-hover-color</code>, <code>--oc-duration</code>. A node's <code>className</code> is useful for department colors. Expand/collapse controls appear on hover or focus; a focused control accepts Enter or Space.</p>
+<h4 id="how-do-i-hide-the-default-expandcollapse-arrows">How do I hide the default expand/collapse arrows?</h4>
+<p>Set <code>chartClass: 'noncollapsable'</code> in <code>[options]</code> to hide the edge controls without removing chart data.</p>
+<h4 id="why-cant-i-see-the-chart-after-panning">Why can’t I see the chart after panning?</h4>
+<p>Collapsing a branch does not reset its transform. Clear the transform and update the minimap to reset the view:</p>
+<pre><code class="language-ts">if (api.chart) {
+  api.chart.style.transform = '';
+  api.updateMinimap();
+}
+</code></pre>
+<h2 id="browser-compatibility">Browser Compatibility</h2>
+<p>Use a modern browser supported by <a href="https://angular.dev/reference/versions#browser-support">Angular</a>, with CSS <code>:has()</code> and the DOM APIs required by the chart. The Cypress suite checks chart behavior in a real browser. Internet Explorer is not supported. The chart initializes in the browser; server rendering leaves the host empty.</p>
+</article></main>
+  </div>
+</body>
+</html>
